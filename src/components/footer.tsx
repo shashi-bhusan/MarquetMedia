@@ -221,10 +221,9 @@ export default function Footer() {
             <Image
               src="/MARQUET.svg"
               alt="Marquet"
-              width={0}
-              height={0}
+              width={1920}
+              height={200}
               className="w-full h-auto mt-24 svg-logo"
-              priority
             />
           </div>
         {/* Bottom Copyright */}

@@ -25,7 +25,7 @@ interface VideoOptimizations {
 export const videoOptimizations: VideoOptimizations = {
   // Hero video - High quality, optimized for web
   hero: {
-    quality: 'auto:good',
+    quality: 'auto:best',
     format: 'auto',
     flags: ['progressive:semi', 'immutable_cache'],
     transformation: [
@@ -34,7 +34,7 @@ export const videoOptimizations: VideoOptimizations = {
         height: 1080,
         crop: 'fill',
         gravity: 'center',
-        quality: 'auto:good'
+        quality: 'auto:best'
       },
       {
         format: 'auto',
@@ -65,16 +65,16 @@ export const videoOptimizations: VideoOptimizations = {
 
   // BTS videos - Optimized for scrolling
   bts: {
-    quality: 'auto:eco',
+    quality: 'auto:good',
     format: 'auto',
     flags: ['progressive:semi'],
     transformation: [
       {
-        width: 480,
-        height: 854, // 9:16 aspect ratio
+        width: 720,
+        height: 1280, // 9:16 aspect ratio
         crop: 'fill',
         gravity: 'center',
-        quality: 'auto:eco'
+        quality: 'auto:good'
       },
       {
         format: 'auto',
@@ -156,13 +156,13 @@ export const getResponsiveVideoSources = (publicId: string, type: VideoOptimizat
       media: '(min-width: 1024px)',
       type: 'video/mp4'
     },
-    // Tablet - Medium quality
+    // Tablet - Medium quality, same type as requested
     {
-      src: getOptimizedVideoUrl(publicId, 'bts'), // Use smaller size
+      src: getOptimizedVideoUrl(publicId, type),
       media: '(min-width: 768px)',
       type: 'video/mp4'
     },
-    // Mobile - Optimized for data usage
+    // Mobile - Good quality at smaller dimensions
     {
       src: getOptimizedVideoUrl(publicId, 'bts'),
       media: '(max-width: 767px)',

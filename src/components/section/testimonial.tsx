@@ -298,7 +298,7 @@ export default function TestimonialSection() {
         {/* Main Heading - Responsive typography */}
         <div className="text-center mb-12 md:mb-16 px-4">
           <div ref={lineRef} className="w-full h-px bg-border mb-6 md:mb-8"></div>
-          <h1 ref={headingRef} className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-7xl font-light text-foreground leading-tight md:leading-tighter mb-6 md:mb-8 max-w-6xl mx-auto">
+          <h1 ref={headingRef} className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-light text-foreground leading-tight md:leading-tighter mb-6 md:mb-8 max-w-6xl mx-auto">
            WHAT OUR <span className="italic font-baskerville tracking-tighter">clients</span> SAY ABOUT THEIR <em className="italic font-baskerville tracking-tighter">transformative journey</em> WITH MARQUET MEDIA.
           </h1>
         </div>
@@ -358,9 +358,9 @@ export default function TestimonialSection() {
                   key={`${testimonial.brand}-${index}`}
                   className="testimonial-tile group relative border-r border-b border-border hover:bg-foreground/5 transition-colors duration-300 flex-shrink-0"
                   style={{ 
-                    width: 'min(90vw, 400px)',
-                    minHeight: '500px',
-                    contain: 'layout style paint' // CSS containment for better performance
+                    width: 'min(85vw, 400px)',
+                    minHeight: 'min(70vh, 500px)',
+                    contain: 'layout style paint'
                   }}
                   onMouseEnter={() => setIsHovered(true)}
                   onMouseLeave={() => setIsHovered(false)}

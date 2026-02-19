@@ -48,9 +48,7 @@ const ReelVideoPlayer = ({
           video.muted = true; // Ensure muted for autoplay
           await video.play();
         }
-      } catch (e) {
-        console.log('Video autoplay failed:', e);
-        // Fallback: try again after a short delay
+      } catch {
         setTimeout(() => {
           if (video) {
             video.play().catch(() => {});
@@ -484,7 +482,7 @@ const DualRowLogoGrid = () => {
     return (
       <div 
         className="group relative overflow-hidden border-r border-t border-b border-border/40 hover:bg-foreground/5 transition-all duration-500 flex-shrink-0"
-        style={{ width: '250px', height: '150px' }}
+        style={{ width: 'min(60vw, 250px)', height: 'min(40vw, 150px)' }}
       >
         <div className="p-8 h-full flex items-center justify-center relative">
           {/* Logo */}
@@ -560,8 +558,8 @@ const SimpleBTSCard = ({ video, index }: { video: typeof btsVideos[0]; index: nu
       try {
         videoElement.muted = true;
         await videoElement.play();
-      } catch (e) {
-        console.log('BTS video autoplay failed:', e);
+      } catch {
+        // Autoplay may be blocked by browser policy
       }
     };
 
@@ -589,7 +587,7 @@ const SimpleBTSCard = ({ video, index }: { video: typeof btsVideos[0]; index: nu
 
   return (
     <div 
-      className="flex-shrink-0 w-64 h-96 bg-background overflow-hidden group transition-all duration-500 hover:scale-105 border border-border/20 relative"
+      className="flex-shrink-0 w-52 sm:w-64 h-80 sm:h-96 bg-background overflow-hidden group transition-all duration-500 hover:scale-105 border border-border/20 relative"
     >
       {/* Video */}
       <video
@@ -652,7 +650,7 @@ const SimpleBTSImageCard = ({ image, index }: { image: typeof btsImages[0]; inde
   return (
     <div 
       ref={imageRef}
-      className="flex-shrink-0 w-64 h-96 bg-background overflow-hidden group transition-all duration-500 hover:scale-105 border border-border/20 relative"
+      className="flex-shrink-0 w-52 sm:w-64 h-80 sm:h-96 bg-background overflow-hidden group transition-all duration-500 hover:scale-105 border border-border/20 relative"
     >
       {/* Image with continuous scaling animation */}
       <div className="w-full h-full overflow-hidden">

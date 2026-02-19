@@ -194,8 +194,8 @@ export default function HeroSection() {
                 <Image 
                   src="/MARQUET.svg"
                   alt="Marquet"
-                  width={0}
-                  height={0}
+                  width={1920}
+                  height={200}
                   className="w-full h-auto svg-logo"
                   priority
                 />

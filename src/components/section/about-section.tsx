@@ -46,7 +46,7 @@ export default function AboutSection() {
         {/* Main Heading */}
         <div className="text-left flex items-center md:text-center mb-16">
             <div className="">
-            <h1 ref={headingRef} className="text-3xl text-wrap sm:text-4xl md:text-4xl lg:text-5xl xl:text-7xl font-light text-foreground leading-tighter mb-8  text-left">
+            <h1 ref={headingRef} className="text-3xl text-wrap sm:text-4xl md:text-4xl lg:text-5xl xl:text-6xl font-light text-foreground leading-tighter mb-8  text-left">
               <span className='w-48'>&nbsp;</span> BORN IN RANCHI, MARQUET MEDIA IS A <span className="italic font-baskerville tracking-tighter">full-stack creative media house</span> DESIGNED FOR BRANDS THAT <em className="italic font-baskerville tracking-tighter">want substance</em> OVER NOISE
             </h1>
              <div ref={lineRef} className="w-full h-px bg-border mb-8"></div>
@@ -56,7 +56,7 @@ export default function AboutSection() {
         {/* Main Content Grid */}
         <div ref={contentRef} className="flex w-full  flex-col md:flex-row gap-8 md:gap-16 items-stretch">
           {/* Left Side Content (originally right) */}
-          <div className="animate-section flex-1 ml-24 flex flex-col ">
+          <div className="animate-section flex-1 ml-0 md:ml-12 lg:ml-24 flex flex-col ">
             <div>
                 <h2 className="text-lg font-baskerville max-w-xl  font-medium text-foreground mb-4  ">
                 We combine strategy, content, and culture to craft campaigns that quietly leave a mark
@@ -81,7 +81,7 @@ export default function AboutSection() {
           </div>
 
           {/* Right Side - Vision and Mission (originally left) */}
-          <div className="animate-section flex-1 space-y-12 mr-24 max-w-lg">
+          <div className="animate-section flex-1 space-y-12 mr-0 md:mr-12 lg:mr-24 max-w-lg">
             {/* Vision */}
             <div>
               <h3 className="text-xs mb-2 font-baskerville uppercase font-medium text-foreground/60 tracking-wider">

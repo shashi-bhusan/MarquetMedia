@@ -213,7 +213,7 @@ export default function Services() {
             
             {/* Left Side - Main Heading */}
             <div className="flex-1 max-w-2xl">
-              <h2 className="text-5xl xl:text-7xl font-light text-foreground leading-tighter text-left">
+              <h2 className="text-5xl xl:text-6xl font-light text-foreground leading-tighter text-left">
                 OUR
                 <br />
                 <span className="italic font-baskerville tracking-tighter font-light">services</span>
@@ -264,7 +264,7 @@ export default function Services() {
                 <div 
                   key={`first-${index}`}
                   className="service-card group relative overflow-hidden border-r border-b border-t border-border/90 hover:bg-foreground/5 transition-all duration-500 flex-shrink-0"
-                  style={{ width: '400px', height: '500px' }} // Fixed dimensions for consistent scrolling
+                  style={{ width: 'min(85vw, 400px)', height: 'min(80vh, 500px)' }}
                 >
                   <div className="p-8 lg:p-12 h-full flex flex-col">
                     
@@ -324,7 +324,7 @@ export default function Services() {
                 <div 
                   key={`second-${index}`}
                   className="group relative overflow-hidden border-r border-b border-t border-border/90 hover:bg-foreground/5 transition-all duration-500 flex-shrink-0"
-                  style={{ width: '400px', height: '500px' }} // Fixed dimensions for consistent scrolling
+                  style={{ width: 'min(85vw, 400px)', height: 'min(80vh, 500px)' }}
                 >
                   <div className="p-8 lg:p-12 h-full flex flex-col">
                     

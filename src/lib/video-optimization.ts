@@ -7,48 +7,48 @@ import { preview } from '@cloudinary/url-gen/actions/videoEdit';
 export const videoPresets = {
   hero: {
     mobile: {
-      width: 480,
-      height: 854, // 9:16 aspect ratio
-      quality: 'auto:good',
-      format: 'auto',
-      bitrate: '500k'
-    },
-    tablet: {
-      width: 768,
-      height: 432, // 16:9 aspect ratio  
-      quality: 'auto:good',
-      format: 'auto',
-      bitrate: '1000k'
-    },
-    desktop: {
-      width: 1920,
-      height: 1080, // Full HD
-      quality: 'auto:best',
-      format: 'auto',
-      bitrate: '2000k'
-    }
-  },
-  reel: {
-    mobile: {
-      width: 480,
-      height: 854,
-      quality: 'auto:low',
-      format: 'auto',
-      bitrate: '400k'
-    },
-    tablet: {
       width: 720,
       height: 1280,
       quality: 'auto:good',
       format: 'auto',
-      bitrate: '800k'
+      bitrate: '1000k'
+    },
+    tablet: {
+      width: 1280,
+      height: 720,
+      quality: 'auto:best',
+      format: 'auto',
+      bitrate: '1500k'
+    },
+    desktop: {
+      width: 1920,
+      height: 1080,
+      quality: 'auto:best',
+      format: 'auto',
+      bitrate: '2500k'
+    }
+  },
+  reel: {
+    mobile: {
+      width: 720,
+      height: 1280,
+      quality: 'auto:good',
+      format: 'auto',
+      bitrate: '1200k'
+    },
+    tablet: {
+      width: 1080,
+      height: 1920,
+      quality: 'auto:best',
+      format: 'auto',
+      bitrate: '1500k'
     },
     desktop: {
       width: 1080,
       height: 1920,
       quality: 'auto:best',
       format: 'auto',
-      bitrate: '1500k'
+      bitrate: '2000k'
     }
   }
 };
@@ -112,7 +112,7 @@ export const getOptimizedVideoUrl = (
     
     return video.toURL();
   } catch (error) {
-    console.warn('Error generating optimized video URL:', error);
+    // Fallback to local video on error
     // Fallback to basic URL
     return `/videos/${publicId}.mp4`;
   }
@@ -138,7 +138,7 @@ export const getVideoPosterUrl = (
     
     return image.toURL();
   } catch (error) {
-    console.warn('Error generating poster URL:', error);
+    // Fallback to local poster on error
     return `/posters/${publicId}-poster.jpg`;
   }
 };

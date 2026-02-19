@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = new Resend(process.env.RESEND_API_KEY || 'placeholder');
 
 interface ContactFormData {
   name: string;
@@ -12,10 +12,16 @@ interface ContactFormData {
 
 export async function POST(request: NextRequest) {
   try {
+    if (!process.env.RESEND_API_KEY) {
+      return NextResponse.json(
+        { error: 'Email service not configured' },
+        { status: 503 }
+      );
+    }
+
     const body: ContactFormData = await request.json();
     const { name, email, businessName, lookingFor } = body;
 
-    // Validate required fields
     if (!name || !email || !businessName || !lookingFor) {
       return NextResponse.json(
         { error: 'All fields are required' },
@@ -142,9 +148,6 @@ export async function POST(request: NextRequest) {
       html: userEmailHtml,
     });
 
-    console.log('Business email sent:', businessEmailResult);
-    console.log('User email sent:', userEmailResult);
-
     return NextResponse.json(
       { 
         message: 'Emails sent successfully',
@@ -155,7 +158,6 @@ export async function POST(request: NextRequest) {
     );
 
   } catch (error) {
-    console.error('Error sending emails:', error);
     return NextResponse.json(
       { error: 'Failed to send emails' },
       { status: 500 }

@@ -75,7 +75,7 @@ class AdvancedVideoOptimizer {
         entryTypes: ['resource']
       });
     } catch (error) {
-      console.warn('Performance observer not supported:', error);
+      // Performance observer not supported
     }
   }
 
@@ -208,7 +208,7 @@ class AdvancedVideoOptimizer {
       
       return video.toURL();
     } catch (error) {
-      console.warn('Error generating optimized video URL:', error);
+      // Fallback to basic URL on error
       return this.getFallbackUrl(publicId);
     }
   }
@@ -270,7 +270,7 @@ class AdvancedVideoOptimizer {
       this.queueRemainingChunks(publicId);
       
     } catch (error) {
-      console.error('Error loading video in chunks:', error);
+      // Chunk loading failed, falling back to regular loading
       // Fallback to regular loading
       element.src = this.getOptimizedVideoUrl(publicId);
     }
@@ -305,7 +305,7 @@ class AdvancedVideoOptimizer {
           break;
       }
     } catch (error) {
-      console.error('Smart preload failed:', error);
+      // Smart preload failed silently
     } finally {
       this.isPreloading = false;
     }
@@ -432,29 +432,22 @@ class AdvancedVideoOptimizer {
       return requestedQuality;
     }
     
-    // Base quality on connection and device
-    if (connection.saveData || connection.effectiveType === 'slow-2g') return 'auto:eco';
-    if (connection.effectiveType === '2g') return 'auto:low';
-    if (connection.effectiveType === '3g' && deviceType === 'mobile') return 'auto:good';
-    if (connection.downlink < 3) return 'auto:good';
+    if (connection.saveData || connection.effectiveType === 'slow-2g') return 'auto:low';
+    if (connection.effectiveType === '2g') return 'auto:good';
     
     return requestedQuality || 'auto:best';
   }
 
   private getOptimalDimensions(deviceType: string, connection: ConnectionInfo): { width: number; height: number } {
     const dimensions = {
-      mobile: { width: 480, height: 854 },
-      tablet: { width: 768, height: 1024 },
+      mobile: { width: 720, height: 1280 },
+      tablet: { width: 1080, height: 1920 },
       desktop: { width: 1920, height: 1080 }
     };
     
-    let baseDimensions = dimensions[deviceType as keyof typeof dimensions] || dimensions.desktop;
+    const baseDimensions = { ...(dimensions[deviceType as keyof typeof dimensions] || dimensions.desktop) };
     
-    // Reduce dimensions on slow connections
-    if (connection.effectiveType === 'slow-2g' || connection.effectiveType === '2g') {
-      baseDimensions.width = Math.floor(baseDimensions.width * 0.5);
-      baseDimensions.height = Math.floor(baseDimensions.height * 0.5);
-    } else if (connection.effectiveType === '3g') {
+    if (connection.saveData || connection.effectiveType === 'slow-2g') {
       baseDimensions.width = Math.floor(baseDimensions.width * 0.75);
       baseDimensions.height = Math.floor(baseDimensions.height * 0.75);
     }
@@ -489,7 +482,7 @@ class AdvancedVideoOptimizer {
         await this.loadChunk(chunk);
         chunk.loaded = true;
       } catch (error) {
-        console.warn('Failed to load critical chunk:', error);
+        // Critical chunk load failed
       }
     }
   }
@@ -518,7 +511,7 @@ class AdvancedVideoOptimizer {
           await this.loadChunk(chunk);
           chunk.loaded = true;
         } catch (error) {
-          console.warn('Failed to load chunk:', error);
+          // Chunk load failed
         }
       }
     }
@@ -584,7 +577,7 @@ class AdvancedVideoOptimizer {
     
     element.src = newUrl;
     element.currentTime = currentTime;
-    element.play().catch(console.warn);
+    element.play().catch(() => {});
   }
 
   private getCriticalVideos(): string[] {
