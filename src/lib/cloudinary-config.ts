@@ -23,10 +23,9 @@ interface VideoOptimizations {
 }
 
 export const videoOptimizations: VideoOptimizations = {
-  // Hero video - High quality, optimized for web
   hero: {
     quality: 'auto:best',
-    format: 'auto',
+    format: 'mp4',
     flags: ['progressive:semi', 'immutable_cache'],
     transformation: [
       {
@@ -34,70 +33,47 @@ export const videoOptimizations: VideoOptimizations = {
         height: 1080,
         crop: 'fill',
         gravity: 'center',
-        quality: 'auto:best'
-      },
-      {
-        format: 'auto',
-        fetch_format: 'auto'
       }
     ]
   },
 
-  // Portfolio videos - Balanced quality and size
   portfolio: {
-    quality: 'auto:good',
-    format: 'auto',
+    quality: 'auto:best',
+    format: 'mp4',
     flags: ['progressive:semi'],
     transformation: [
       {
-        width: 800,
-        height: 1422, // 9:16 aspect ratio
+        width: 1080,
+        height: 1920,
         crop: 'fill',
         gravity: 'center',
-        quality: 'auto:good'
-      },
-      {
-        format: 'auto',
-        fetch_format: 'auto'
       }
     ]
   },
 
-  // BTS videos - Optimized for scrolling
   bts: {
-    quality: 'auto:good',
-    format: 'auto',
+    quality: 'auto:best',
+    format: 'mp4',
     flags: ['progressive:semi'],
     transformation: [
       {
-        width: 720,
-        height: 1280, // 9:16 aspect ratio
+        width: 1080,
+        height: 1920,
         crop: 'fill',
         gravity: 'center',
-        quality: 'auto:good'
-      },
-      {
-        format: 'auto',
-        fetch_format: 'auto'
       }
     ]
   },
 
-  // Thumbnail/poster images
   poster: {
-    quality: 'auto:good',
-    format: 'auto',
+    quality: 'auto:best',
+    format: 'jpg',
     transformation: [
       {
         width: 1920,
         height: 1080,
         crop: 'fill',
         gravity: 'center',
-        quality: 'auto:good'
-      },
-      {
-        format: 'auto',
-        fetch_format: 'auto'
       }
     ]
   }

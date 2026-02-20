@@ -240,7 +240,7 @@ const ReelVideoPlayer = ({
   );
 };
 
-const CLD_VIDEO_BASE = 'https://res.cloudinary.com/dhiqzdvm3/video/upload/q_auto:best,f_auto/marquet-media/marquet-media';
+const CLD_VIDEO_BASE = 'https://res.cloudinary.com/dhiqzdvm3/video/upload/marquet-media/marquet-media';
 
 const portfolioReels = [
   {

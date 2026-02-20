@@ -371,14 +371,14 @@ export default function HeroSection() {
           playsInline
           preload="metadata"
           className={`w-full h-full object-cover transition-opacity duration-1000 ${videoReady ? 'opacity-100' : 'opacity-0'}`}
-          poster="https://res.cloudinary.com/dhiqzdvm3/video/upload/c_fill,h_600,q_auto,w_800/so_2/v1/marquet-media/marquet-media/marquetmedia"
+          poster="https://res.cloudinary.com/dhiqzdvm3/video/upload/so_2,c_fill,w_1920,h_1080,q_auto:best/marquet-media/marquet-media/marquetmedia.jpg"
           onCanPlay={handleVideoCanPlay}
           onError={() => setVideoReady(true)}
           style={{
             willChange: 'auto',
           }}
         >
-          <source src="https://res.cloudinary.com/dhiqzdvm3/video/upload/q_auto:best,f_auto/marquet-media/marquet-media/marquetmedia.mp4" type="video/mp4" />
+          <source src="https://res.cloudinary.com/dhiqzdvm3/video/upload/marquet-media/marquet-media/marquetmedia.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         {/* Refined overlay for better contrast */}
