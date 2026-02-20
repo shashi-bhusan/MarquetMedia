@@ -45,7 +45,7 @@ export default function RootLayout({
       <head>
         {/* Preload critical resources */}
         <link rel="preload" href="/MARQUET.svg" as="image" type="image/svg+xml" />
-        <link rel="prefetch" href="/marquetmedia.mp4" as="video" type="video/mp4" />
+        <link rel="prefetch" href="https://res.cloudinary.com/dhiqzdvm3/video/upload/q_auto:best,f_auto/marquet-media/marquet-media/marquetmedia.mp4" as="video" type="video/mp4" />
         <link rel="preload" href="/image.png" as="image" type="image/png" />
         
         {/* DNS prefetch for external resources */}
