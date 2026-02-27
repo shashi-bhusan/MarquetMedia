@@ -1,49 +1,31 @@
-name: Deploy to Staging
-
+name: Deploy Staging
 on:
-  # Auto-promote dev → staging when CI passes on dev
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
-    branches: [dev]
-
-  # Manual trigger from GitHub Actions UI
+  push:
+    branches: [staging]
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 jobs:
-  promote:
+  deploy:
     runs-on: ubuntu-latest
-    if: >
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.head_branch == 'dev')
-
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Configure git
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-      - name: Merge dev into staging
-        run: |
-          git checkout staging
-          git merge origin/dev --no-edit
-          git push origin staging
-
-      - name: Summary
-        run: |
-          echo "### Staging Deployment" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "- **Commit:** \`$(git rev-parse --short HEAD)\`" >> $GITHUB_STEP_SUMMARY
-          echo "- **Message:** $(git log -1 --format='%s')" >> $GITHUB_STEP_SUMMARY
-          echo "- **URL:** https://staging.d2tdamz2307r2q.amplifyapp.com" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "Amplify will automatically build and deploy the staging branch." >> $GITHUB_STEP_SUMMARY
+          node-version: '20'
+      - name: Install Vercel CLI
+        run: npm install -g vercel@latest
+      - name: Pull Vercel Environment
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_STAGING_PROJECT_ID_MARQUETMEDIA }}
+      - name: Build
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_STAGING_PROJECT_ID_MARQUETMEDIA }}
+      - name: Deploy
+        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_STAGING_PROJECT_ID_MARQUETMEDIA }}
