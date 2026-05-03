@@ -104,9 +104,7 @@ export function ContactFormDialog({ isOpen, onClose }: ContactFormDialogProps) {
         throw new Error('Failed to send message');
       }
 
-      const result = await response.json();
-      console.log('Emails sent successfully:', result);
-      
+      await response.json();
       setIsSubmitted(true);
       
       // Auto-close after success with a longer delay to read the message
@@ -114,9 +112,7 @@ export function ContactFormDialog({ isOpen, onClose }: ContactFormDialogProps) {
         handleClose();
       }, 4000);
       
-    } catch (error) {
-      console.error('Error submitting form:', error);
-      // You could set a global error state here
+    } catch {
       alert('Sorry, there was an error sending your message. Please try again or contact us directly.');
     } finally {
       setIsSubmitting(false);

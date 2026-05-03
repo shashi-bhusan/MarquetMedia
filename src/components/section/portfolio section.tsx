@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useMemo } from 'react';
+import { resolveVideoPlaybackUrl, resolveVideoPosterUrl } from '@/lib/resolve-video-url';
 import { Button } from '@/components/ui/button';
 import { ProfessionalButton } from '@/components/ui/professional-button';
 import { ArrowUpRight, ExternalLink, Play } from 'lucide-react';
@@ -32,6 +33,8 @@ const ReelVideoPlayer = ({
   const cursorRef = useRef<HTMLDivElement>(null);
 
   const [isHovered, setIsHovered] = useState(false);
+  const playbackUrl = useMemo(() => resolveVideoPlaybackUrl(videoSrc), [videoSrc]);
+  const posterUrl = useMemo(() => resolveVideoPosterUrl(videoSrc), [videoSrc]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -48,9 +51,7 @@ const ReelVideoPlayer = ({
           video.muted = true; // Ensure muted for autoplay
           await video.play();
         }
-      } catch (e) {
-        console.log('Video autoplay failed:', e);
-        // Fallback: try again after a short delay
+      } catch {
         setTimeout(() => {
           if (video) {
             video.play().catch(() => {});
@@ -173,7 +174,7 @@ const ReelVideoPlayer = ({
         video.removeEventListener('mousemove', handleMouseMove);
       };
     }
-  }, []);
+  }, [playbackUrl]);
 
   return (
     <div 
@@ -182,6 +183,7 @@ const ReelVideoPlayer = ({
     >
       {/* Video Player */}
       <video
+        key={playbackUrl}
         ref={videoRef}
         className="w-full h-full object-cover"
         loop
@@ -189,15 +191,9 @@ const ReelVideoPlayer = ({
         playsInline
         autoPlay
         preload="metadata"
-        poster={
-          videoSrc.includes('/reel-') 
-            ? `/thumbnails/reels/${videoSrc.split('/').pop()?.replace('.mp4', '.jpg')}` 
-            : videoSrc.includes('/bts/') 
-            ? `/thumbnails/bts/${videoSrc.split('/').pop()?.replace(/\.(mp4|MOV)$/i, '.jpg')}` 
-            : undefined
-        }
+        poster={posterUrl}
       >
-        <source src={videoSrc} type="video/mp4" />
+        <source src={playbackUrl} type="video/mp4" />
       </video>
 
       {/* Enhanced Custom Cursor */}
@@ -249,11 +245,12 @@ const ReelVideoPlayer = ({
   );
 };
 
-// Portfolio data object with 8 reel videos
+const CLD_VIDEO_BASE = 'https://res.cloudinary.com/dhiqzdvm3/video/upload/marquet-media/marquet-media';
+
 const portfolioReels = [
   {
     id: 1,
-    videoSrc: '/reel-5.mp4',
+    videoSrc: `${CLD_VIDEO_BASE}/reel-5.mp4`,
     instagramUrl: 'https://www.instagram.com/reel/DF69CDJhGdo/',
     title: 'BRAND STORYTELLING',
     description: 'CREATIVE NARRATIVE THAT CONNECTS WITH AUDIENCES THROUGH COMPELLING VISUAL STORYTELLING.',
@@ -261,7 +258,7 @@ const portfolioReels = [
   },
   {
     id: 2,
-    videoSrc: '/reel-6.mp4',
+    videoSrc: `${CLD_VIDEO_BASE}/reel-6.mp4`,
     instagramUrl: 'https://www.instagram.com/reel/DBJO9AINY6L/',
     title: 'PRODUCT LAUNCH',
     description: 'STRATEGIC CONTENT DESIGNED FOR MAXIMUM ENGAGEMENT AND CONVERSION.',
@@ -269,7 +266,7 @@ const portfolioReels = [
   },
   {
     id: 3,
-    videoSrc: '/reel-2.mp4',
+    videoSrc: `${CLD_VIDEO_BASE}/reel-2.mp4`,
     instagramUrl: 'https://www.instagram.com/reel/DHfz1XlygVw/',
     title: 'INFLUENCER COLLABORATION',
     description: 'AUTHENTIC PARTNERSHIPS WITH CONTENT CREATORS THAT DRIVE REAL RESULTS.',
@@ -277,7 +274,7 @@ const portfolioReels = [
   },
   {
     id: 4,
-    videoSrc: '/reel-4.mp4',
+    videoSrc: `${CLD_VIDEO_BASE}/reel-4.mp4`,
     instagramUrl: 'https://www.instagram.com/reel/DIjD37aB0_s/',
     title: 'CREATIVE DIRECTION',
     description: 'VISUALLY STUNNING CONTENT THAT STANDS OUT IN CROWDED FEEDS.',
@@ -285,16 +282,15 @@ const portfolioReels = [
   },
   {
     id: 5,
-    videoSrc: '/reel-1.mp4',
+    videoSrc: `${CLD_VIDEO_BASE}/reel-1.mp4`,
     instagramUrl: 'https://www.instagram.com/reel/DF69CDJhGdo/',
     title: 'SOCIAL STRATEGY',
     description: 'DATA-DRIVEN SOCIAL MEDIA CAMPAIGNS THAT BUILD COMMUNITY.',
     category: 'SOCIAL MEDIA',
   },
-
   {
     id: 7,
-    videoSrc: '/reel-3.mp4',
+    videoSrc: `${CLD_VIDEO_BASE}/reel-3.mp4`,
     instagramUrl: 'https://www.instagram.com/reel/DHfz1XlygVw/',
     title: 'CONTENT CREATION',
     description: 'HIGH-IMPACT CONTENT THAT DRIVES ENGAGEMENT AND CONVERSIONS.',
@@ -362,23 +358,38 @@ const darkLogos = [
   'eylex.png',
 ];
 
-// Generate client logos array dynamically
-const clientLogos = lightLogos.map((lightLogo, index) => ({
+// Generate client logos array dynamically (light/dark lists differ by one frame slot; keep pairing by index)
+const clientLogosFromArrays = lightLogos.map((lightLogo, index) => ({
   name: `Client ${index + 1}`,
   lightLogo: `/protfolio_logo_light/${lightLogo}`,
   darkLogo: `/protfolio_logo_dark/${darkLogos[index] || darkLogos[index % darkLogos.length]}`
 }));
 
-// Behind the Scenes videos data
+/** Additional marks for "OUR WORK speaks" — appended so light/dark index skew does not apply */
+const clientLogosExtra = [
+  {
+    name: 'JALAN',
+    lightLogo: '/protfolio_logo_light/jalan-light.png',
+    darkLogo: '/protfolio_logo_dark/jalan.png',
+  },
+  {
+    name: 'Maa Gayatri Jewellers',
+    lightLogo: '/protfolio_logo_light/maa-gayatri-jewellers.png',
+    darkLogo: '/protfolio_logo_dark/maa-gayatri-jewellers.png',
+  },
+] as const;
+
+const clientLogos = [...clientLogosFromArrays, ...clientLogosExtra];
+
 const btsVideos = [
-  { id: 1, videoSrc: '/bts/IMG_0038.MOV', title: 'Creative Process', description: 'Behind the scenes of our creative workflow' },
-  { id: 2, videoSrc: '/bts/IMG_0160.MOV', title: 'Production Setup', description: 'Setting up for the perfect shot' },
-  { id: 3, videoSrc: '/bts/IMG_0397.MOV', title: 'Team Collaboration', description: 'Working together to bring ideas to life' },
-  { id: 4, videoSrc: '/bts/IMG_1770.MOV', title: 'Location Scouting', description: 'Finding the perfect backdrop for our content' },
-  { id: 5, videoSrc: '/bts/IMG_2538.MOV', title: 'Equipment Setup', description: 'Professional gear for professional results' },
-  { id: 6, videoSrc: '/bts/IMG_3287.MOV', title: 'Direction & Guidance', description: 'Guiding talent through the creative process' },
-  { id: 7, videoSrc: '/bts/IMG_7721.MOV', title: 'Wrap Up', description: 'Celebrating another successful project' },
-  { id: 8, videoSrc: '/bts/C0442.MP4', title: 'Final Cut', description: 'Bringing everything together in post-production' },
+  { id: 1, videoSrc: `${CLD_VIDEO_BASE}/IMG_0038.mp4`, title: 'Creative Process', description: 'Behind the scenes of our creative workflow' },
+  { id: 2, videoSrc: `${CLD_VIDEO_BASE}/IMG_0160.mp4`, title: 'Production Setup', description: 'Setting up for the perfect shot' },
+  { id: 3, videoSrc: `${CLD_VIDEO_BASE}/IMG_0397.mp4`, title: 'Team Collaboration', description: 'Working together to bring ideas to life' },
+  { id: 4, videoSrc: `${CLD_VIDEO_BASE}/IMG_1770.mp4`, title: 'Location Scouting', description: 'Finding the perfect backdrop for our content' },
+  { id: 5, videoSrc: `${CLD_VIDEO_BASE}/IMG_2538.mp4`, title: 'Equipment Setup', description: 'Professional gear for professional results' },
+  { id: 6, videoSrc: `${CLD_VIDEO_BASE}/IMG_3287.mp4`, title: 'Direction & Guidance', description: 'Guiding talent through the creative process' },
+  { id: 7, videoSrc: `${CLD_VIDEO_BASE}/IMG_7721.mp4`, title: 'Wrap Up', description: 'Celebrating another successful project' },
+  { id: 8, videoSrc: `${CLD_VIDEO_BASE}/C0442.mp4`, title: 'Final Cut', description: 'Bringing everything together in post-production' },
 ];
 
 // Behind the Scenes images data
@@ -457,10 +468,15 @@ const DualRowLogoGrid = () => {
   // Create logo boxes similar to service section with theme support
   const LogoBox = ({ client, index }: { client: typeof clientLogos[0]; index: number }) => {
     
-    const logoSrc = isDarkMode ? client.darkLogo : client.lightLogo;
   // Apply extra invert filter for specific frames in dark mode (21-24)
   const darkBasename = client.darkLogo.split('/').pop() || '';
   const normalizedBasename = decodeURIComponent(darkBasename).replace(/\s+/g, ' ').trim();
+  const lightBasename = decodeURIComponent(client.lightLogo.split('/').pop() || '').replace(/\s+/g, ' ').trim();
+
+  const isJalanPartner = client.name === 'JALAN';
+  const isMaaGayatriLogo = /^maa-gayatri-jewellers\.png$/i.test(lightBasename);
+  /** Partner marks (transparent PNGs) — keep color / white art without row grayscale */
+  const skipDarkMonochrome = isMaaGayatriLogo || isJalanPartner;
   
   // Frame 23 should have ONLY grayscale + high brightness in dark mode (to appear white)
   const isFrame23 = /Frame\s*23\.png$/i.test(normalizedBasename);
@@ -469,7 +485,9 @@ const DualRowLogoGrid = () => {
   // Build className - Frame 23 gets only grayscale + high brightness (appears white)
   let imageClassName = 'h-32 w-auto max-w-[160px] object-contain transition-all duration-500 transform group-hover:scale-110 group-hover:opacity-100';
   if (isDarkMode) {
-    if (isFrame23) {
+    if (skipDarkMonochrome) {
+      // Maa Gayatri + JALAN (theme-specific transparent PNGs)
+    } else if (isFrame23) {
       // Frame 23: only grayscale with very high brightness to appear white
       imageClassName += ' filter grayscale brightness-[3]';
     } else {
@@ -479,12 +497,15 @@ const DualRowLogoGrid = () => {
         imageClassName += ' invert';
       }
     }
+  } else if (isMaaGayatriLogo) {
+    // White line art on transparent → dark on cream
+    imageClassName += ' filter invert';
   }
 
     return (
       <div 
         className="group relative overflow-hidden border-r border-t border-b border-border/40 hover:bg-foreground/5 transition-all duration-500 flex-shrink-0"
-        style={{ width: '250px', height: '150px' }}
+        style={{ width: 'min(60vw, 250px)', height: 'min(40vw, 150px)' }}
       >
         <div className="p-8 h-full flex items-center justify-center relative">
           {/* Logo */}
@@ -551,6 +572,8 @@ const DualRowLogoGrid = () => {
 const SimpleBTSCard = ({ video, index }: { video: typeof btsVideos[0]; index: number }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isInView, setIsInView] = useState(false);
+  const playbackUrl = useMemo(() => resolveVideoPlaybackUrl(video.videoSrc), [video.videoSrc]);
+  const posterUrl = useMemo(() => resolveVideoPosterUrl(video.videoSrc), [video.videoSrc]);
 
   useEffect(() => {
     const videoElement = videoRef.current;
@@ -560,8 +583,8 @@ const SimpleBTSCard = ({ video, index }: { video: typeof btsVideos[0]; index: nu
       try {
         videoElement.muted = true;
         await videoElement.play();
-      } catch (e) {
-        console.log('BTS video autoplay failed:', e);
+      } catch {
+        // Autoplay may be blocked by browser policy
       }
     };
 
@@ -585,28 +608,24 @@ const SimpleBTSCard = ({ video, index }: { video: typeof btsVideos[0]; index: nu
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [playbackUrl]);
 
   return (
     <div 
-      className="flex-shrink-0 w-64 h-96 bg-background overflow-hidden group transition-all duration-500 hover:scale-105 border border-border/20 relative"
+      className="flex-shrink-0 w-52 sm:w-64 h-80 sm:h-96 bg-background overflow-hidden group transition-all duration-500 hover:scale-105 border border-border/20 relative"
     >
       {/* Video */}
       <video
+        key={playbackUrl}
         ref={videoRef}
         className="w-full h-full object-cover"
         loop
         muted
         playsInline
         preload="metadata"
-        poster={
-          video.videoSrc.includes('/bts/') 
-            ? `/thumbnails/bts/${video.videoSrc.split('/').pop()?.replace(/\.(mp4|MOV)$/i, '.jpg')}` 
-            : undefined
-        }
+        poster={posterUrl}
       >
-        <source src={video.videoSrc} type="video/quicktime" />
-        <source src={video.videoSrc} type="video/mp4" />
+        <source src={playbackUrl} type="video/mp4" />
       </video>
       
       {/* Simple recording indicator */}
@@ -652,7 +671,7 @@ const SimpleBTSImageCard = ({ image, index }: { image: typeof btsImages[0]; inde
   return (
     <div 
       ref={imageRef}
-      className="flex-shrink-0 w-64 h-96 bg-background overflow-hidden group transition-all duration-500 hover:scale-105 border border-border/20 relative"
+      className="flex-shrink-0 w-52 sm:w-64 h-80 sm:h-96 bg-background overflow-hidden group transition-all duration-500 hover:scale-105 border border-border/20 relative"
     >
       {/* Image with continuous scaling animation */}
       <div className="w-full h-full overflow-hidden">

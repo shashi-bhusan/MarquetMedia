@@ -1,7 +1,8 @@
 
 'use client';
 
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState, useMemo } from 'react';
+import { resolveVideoPlaybackUrl, resolveVideoPosterUrl } from '@/lib/resolve-video-url';
 import Image from 'next/image';
 import { ProfessionalButton } from '@/components/ui/professional-button';
 import { useScrollAnimations, ScrollAnimations } from '@/components/ScrollAnimations';
@@ -13,6 +14,11 @@ export default function HeroSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [showSplash, setShowSplash] = useState(true);
   const [videoReady, setVideoReady] = useState(false);
+  /** True when hero video fails to load/decode — keep image fallback */
+  const [videoError, setVideoError] = useState(false);
+
+  const heroVideoUrl = useMemo(() => resolveVideoPlaybackUrl('/marquetmedia.mp4'), []);
+  const heroPosterUrl = useMemo(() => resolveVideoPosterUrl('/marquetmedia.mp4'), []);
   const [splashTimeout, setSplashTimeout] = useState<NodeJS.Timeout | null>(null);
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
@@ -79,8 +85,8 @@ export default function HeroSection() {
 
   useEffect(() => {
     if (showSplash) {
-      // Fallback: hide splash after 4s to allow for full animation
-      const timeout = setTimeout(() => setShowSplash(false), 4000);
+      // Fallback: hide splash sooner so main content can paint (video still loads behind)
+      const timeout = setTimeout(() => setShowSplash(false), 2800);
       setSplashTimeout(timeout);
       return () => clearTimeout(timeout);
     } else if (splashTimeout) {
@@ -194,8 +200,8 @@ export default function HeroSection() {
                 <Image 
                   src="/MARQUET.svg"
                   alt="Marquet"
-                  width={0}
-                  height={0}
+                  width={1920}
+                  height={200}
                   className="w-full h-auto svg-logo"
                   priority
                 />
@@ -350,7 +356,7 @@ export default function HeroSection() {
         className={`relative w-full h-[100vh] overflow-hidden bg-black transition-all duration-1000 ${showSplash ? 'opacity-0 pointer-events-none scale-95' : 'opacity-100 scale-100'}`}
       >
         {/* Background Image while video loads */}
-        {!videoReady && (
+        {(!videoReady || videoError) && (
           <div className="absolute inset-0 z-10">
             <Image 
               src="/image.png"
@@ -370,17 +376,15 @@ export default function HeroSection() {
           loop
           playsInline
           preload="metadata"
-          className={`w-full h-full object-cover transition-opacity duration-1000 ${videoReady ? 'opacity-100' : 'opacity-0'}`}
-          poster="/thumbnails/hero/marquetmedia.jpg"
+          className={`w-full h-full object-cover transition-opacity duration-1000 ${videoReady && !videoError ? 'opacity-100' : 'opacity-0'}`}
+          poster={heroPosterUrl}
           onCanPlay={handleVideoCanPlay}
-          onError={() => setVideoReady(true)}
+          onError={() => setVideoError(true)}
           style={{
-            willChange: 'auto', // Remove will-change after video loads
+            willChange: 'auto',
           }}
         >
-          <source src="/marquetmedia.mp4" type="video/mp4" />
-          <source src="/marquetmedia.webm" type="video/webm" />
-          {/* Fallback text for browsers that don't support video */}
+          <source src={heroVideoUrl} type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         {/* Refined overlay for better contrast */}

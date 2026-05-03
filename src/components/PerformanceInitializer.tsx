@@ -7,31 +7,19 @@ export const PerformanceInitializer = () => {
     // Performance optimizations that should run once on app initialization
     
     // 1. Preload critical resources
-    const preloadCriticalResources = () => {
-      // Preload the hero logo
-      const logoLink = document.createElement('link');
-      logoLink.rel = 'preload';
-      logoLink.href = '/MARQUET.svg';
-      logoLink.as = 'image';
-      document.head.appendChild(logoLink);
-
-      // Preload hero video poster
-      const posterLink = document.createElement('link');
-      posterLink.rel = 'preload';
-      posterLink.href = '/image.png';
-      posterLink.as = 'image';
-      document.head.appendChild(posterLink);
-    };
+    /** Layout already preloads MARQUET.svg + image.png; avoid duplicate link tags */
+    const preloadCriticalResources = () => {};
 
     // 2. Set up performance observers
     const setupPerformanceObservers = () => {
+      if (process.env.NODE_ENV !== 'development') return;
       if ('PerformanceObserver' in window) {
         // Monitor largest contentful paint
         const lcpObserver = new PerformanceObserver((list) => {
           for (const entry of list.getEntries()) {
             if (entry.entryType === 'largest-contentful-paint') {
               // Log LCP for monitoring (remove in production)
-              console.log(`LCP: ${entry.startTime.toFixed(2)}ms`);
+              // LCP metric tracked
             }
           }
         });
@@ -47,7 +35,7 @@ export const PerformanceInitializer = () => {
           for (const entry of list.getEntries()) {
             if (entry.entryType === 'layout-shift' && !(entry as any).hadRecentInput) {
               // Log CLS for monitoring (remove in production)
-              console.log(`CLS: ${(entry as any).value.toFixed(4)}`);
+              // CLS metric tracked
             }
           }
         });
@@ -82,9 +70,7 @@ export const PerformanceInitializer = () => {
     // 4. Set up service worker for caching (if available)
     const setupServiceWorker = () => {
       if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
-        navigator.serviceWorker.register('/sw.js').catch((error) => {
-          console.log('ServiceWorker registration failed:', error);
-        });
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
       }
     };
 

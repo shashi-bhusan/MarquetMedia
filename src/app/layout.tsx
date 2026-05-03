@@ -43,12 +43,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
-        {/* Preload critical resources */}
+        {/* Above-the-fold only — avoid preloading large hero video (competes with LCP) */}
         <link rel="preload" href="/MARQUET.svg" as="image" type="image/svg+xml" />
-        <link rel="preload" href="/marquetmedia.mp4" as="video" type="video/mp4" />
         <link rel="preload" href="/image.png" as="image" type="image/png" />
-        
-        {/* DNS prefetch for external resources */}
+        <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
         
         {/* Viewport meta tag for responsive design */}

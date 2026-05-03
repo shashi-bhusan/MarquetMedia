@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { ProfessionalButton } from "@/components/ui/professional-button";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -11,6 +11,11 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const activeSectionRef = useRef(activeSection);
+
+  useEffect(() => {
+    activeSectionRef.current = activeSection;
+  }, [activeSection]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -23,7 +28,7 @@ export default function Header() {
       const sections = ["home", "about", "services", "portfolio", "testimonials"];
       const scrollPosition = window.scrollY;
       const viewportHeight = window.innerHeight;
-      const triggerPoint = scrollPosition + viewportHeight * 0.3; // 30% from top of viewport
+      const triggerPoint = scrollPosition + viewportHeight * 0.3;
 
       let currentSection = "home";
       let closestDistance = Infinity;
@@ -36,17 +41,13 @@ export default function Header() {
           const elementBottom = elementTop + rect.height;
           const elementCenter = elementTop + rect.height * 0.5;
           
-          // Check if the section is currently in viewport
           const isInViewport = elementBottom > scrollPosition && elementTop < scrollPosition + viewportHeight;
           
           if (isInViewport) {
-            // Use different logic based on scroll direction and position
             if (triggerPoint >= elementTop && triggerPoint <= elementBottom) {
-              // Direct hit - use this section
               currentSection = section;
               break;
             } else {
-              // Find the closest section center to our trigger point
               const distanceToCenter = Math.abs(elementCenter - triggerPoint);
               if (distanceToCenter < closestDistance) {
                 closestDistance = distanceToCenter;
@@ -57,23 +58,16 @@ export default function Header() {
         }
       }
 
-      // Additional check: if we're at the very bottom, ensure testimonials is active if it exists
       if (scrollPosition + viewportHeight >= document.documentElement.scrollHeight - 10) {
         const testimonialsElement = document.getElementById("testimonials");
-        if (testimonialsElement) {
-          currentSection = "testimonials";
-        } else {
-          currentSection = "portfolio";
-        }
+        currentSection = testimonialsElement ? "testimonials" : "portfolio";
       }
 
-      // Smooth transition only when the section actually changes
-      if (currentSection !== activeSection) {
+      if (currentSection !== activeSectionRef.current) {
         setActiveSection(currentSection);
       }
     };
 
-    // Use requestAnimationFrame for smoother scroll handling
     let ticking = false;
     const optimizedScrollHandler = () => {
       if (!ticking) {
@@ -87,12 +81,12 @@ export default function Header() {
     };
 
     window.addEventListener("scroll", optimizedScrollHandler, { passive: true });
-    handleSectionChange(); // Initial check
+    handleSectionChange();
 
     return () => {
       window.removeEventListener("scroll", optimizedScrollHandler);
     };
-  }, [activeSection]);
+  }, []);
 
   const handleNavClick = (sectionId: string) => {
     if (typeof window === 'undefined') return;
