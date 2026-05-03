@@ -6,7 +6,7 @@
     "dev": "next dev --turbopack",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "tsc --noEmit",
     "upload-media": "node scripts/upload-to-cloudinary.js",
     "optimize-media": "npm run upload-media",
     "optimize-videos": "node scripts/optimize-videos.js",
