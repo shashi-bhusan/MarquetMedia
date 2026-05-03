@@ -85,8 +85,8 @@ export default function HeroSection() {
 
   useEffect(() => {
     if (showSplash) {
-      // Fallback: hide splash after 4s to allow for full animation
-      const timeout = setTimeout(() => setShowSplash(false), 4000);
+      // Fallback: hide splash sooner so main content can paint (video still loads behind)
+      const timeout = setTimeout(() => setShowSplash(false), 2800);
       setSplashTimeout(timeout);
       return () => clearTimeout(timeout);
     } else if (splashTimeout) {

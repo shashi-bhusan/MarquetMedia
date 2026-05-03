@@ -7,24 +7,12 @@ export const PerformanceInitializer = () => {
     // Performance optimizations that should run once on app initialization
     
     // 1. Preload critical resources
-    const preloadCriticalResources = () => {
-      // Preload the hero logo
-      const logoLink = document.createElement('link');
-      logoLink.rel = 'preload';
-      logoLink.href = '/MARQUET.svg';
-      logoLink.as = 'image';
-      document.head.appendChild(logoLink);
-
-      // Preload hero video poster
-      const posterLink = document.createElement('link');
-      posterLink.rel = 'preload';
-      posterLink.href = '/image.png';
-      posterLink.as = 'image';
-      document.head.appendChild(posterLink);
-    };
+    /** Layout already preloads MARQUET.svg + image.png; avoid duplicate link tags */
+    const preloadCriticalResources = () => {};
 
     // 2. Set up performance observers
     const setupPerformanceObservers = () => {
+      if (process.env.NODE_ENV !== 'development') return;
       if ('PerformanceObserver' in window) {
         // Monitor largest contentful paint
         const lcpObserver = new PerformanceObserver((list) => {
