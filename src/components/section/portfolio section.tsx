@@ -10,6 +10,12 @@ import { useLegacyTheme } from '@/hooks/useLegacyTheme';
 import Image from 'next/image';
 import { gsap } from 'gsap';
 import { ScrollAnimations } from '@/components/ScrollAnimations';
+import { getPublicCloudinaryCloudName } from '@/lib/cloudinary-config';
+
+/** Partner marks: serve from Cloudinary so they load even when new `public/` files are not yet on a given deployment. */
+function partnerCldImageUrl(publicIdPath: string): string {
+  return `https://res.cloudinary.com/${getPublicCloudinaryCloudName()}/image/upload/f_auto,q_auto/${publicIdPath}`;
+}
 
 // Portfolio Reel Video Component with Pinterest-style layout
 const ReelVideoPlayer = ({ 
@@ -245,7 +251,7 @@ const ReelVideoPlayer = ({
   );
 };
 
-const CLD_VIDEO_BASE = 'https://res.cloudinary.com/dhiqzdvm3/video/upload/marquet-media/marquet-media';
+const CLD_VIDEO_BASE = `https://res.cloudinary.com/${getPublicCloudinaryCloudName()}/video/upload/marquet-media/marquet-media`;
 
 const portfolioReels = [
   {
@@ -303,6 +309,7 @@ const lightLogos = [
   '1.png',
   'Frame 2.png',
   'Frame 3.png',
+  'Frame 4.png',
   'Frame 5.png',
   'Frame 6.png',
   'Frame 7.png',
@@ -369,13 +376,13 @@ const clientLogosFromArrays = lightLogos.map((lightLogo, index) => ({
 const clientLogosExtra = [
   {
     name: 'JALAN',
-    lightLogo: '/protfolio_logo_light/jalan-light.png',
-    darkLogo: '/protfolio_logo_dark/jalan.png',
+    lightLogo: partnerCldImageUrl('marquet-media/images/jalan'),
+    darkLogo: partnerCldImageUrl('marquet-media/images/jalan'),
   },
   {
     name: 'Maa Gayatri Jewellers',
-    lightLogo: '/protfolio_logo_light/maa-gayatri-jewellers.png',
-    darkLogo: '/protfolio_logo_dark/maa-gayatri-jewellers.png',
+    lightLogo: partnerCldImageUrl('marquet-media/images/maa-gayatri-jewellers'),
+    darkLogo: partnerCldImageUrl('marquet-media/images/maa-gayatri-jewellers'),
   },
 ] as const;
 
@@ -474,7 +481,9 @@ const DualRowLogoGrid = () => {
   const lightBasename = decodeURIComponent(client.lightLogo.split('/').pop() || '').replace(/\s+/g, ' ').trim();
 
   const isJalanPartner = client.name === 'JALAN';
-  const isMaaGayatriLogo = /^maa-gayatri-jewellers\.png$/i.test(lightBasename);
+  const isMaaGayatriLogo =
+    client.name === 'Maa Gayatri Jewellers' ||
+    /^maa-gayatri-jewellers\.png$/i.test(lightBasename);
   /** Partner marks (transparent PNGs) — keep color / white art without row grayscale */
   const skipDarkMonochrome = isMaaGayatriLogo || isJalanPartner;
   
