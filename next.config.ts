@@ -1,6 +1,14 @@
 import type { NextConfig } from "next";
+import path from "path";
+import { fileURLToPath } from "url";
+
+/** Pin Turbopack root so restarts do not infer `src/app` and lose `next/package.json` resolution. */
+const turbopackRoot = path.dirname(fileURLToPath(import.meta.url));
 
 const nextConfig: NextConfig = {
+  turbopack: {
+    root: turbopackRoot,
+  },
   experimental: {
     optimizePackageImports: ['lucide-react'],
   },
