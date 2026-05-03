@@ -12,11 +12,6 @@ import { gsap } from 'gsap';
 import { ScrollAnimations } from '@/components/ScrollAnimations';
 import { getPublicCloudinaryCloudName } from '@/lib/cloudinary-config';
 
-/** Partner marks: serve from Cloudinary so they load even when new `public/` files are not yet on a given deployment. */
-function partnerCldImageUrl(publicIdPath: string): string {
-  return `https://res.cloudinary.com/${getPublicCloudinaryCloudName()}/image/upload/f_auto,q_auto/${publicIdPath}`;
-}
-
 // Portfolio Reel Video Component with Pinterest-style layout
 const ReelVideoPlayer = ({ 
   videoSrc, 
@@ -376,13 +371,13 @@ const clientLogosFromArrays = lightLogos.map((lightLogo, index) => ({
 const clientLogosExtra = [
   {
     name: 'JALAN',
-    lightLogo: partnerCldImageUrl('marquet-media/images/jalan'),
-    darkLogo: partnerCldImageUrl('marquet-media/images/jalan'),
+    lightLogo: '/protfolio_logo_light/jalan-light.png',
+    darkLogo: '/protfolio_logo_dark/jalan.png',
   },
   {
     name: 'Maa Gayatri Jewellers',
-    lightLogo: partnerCldImageUrl('marquet-media/images/maa-gayatri-jewellers'),
-    darkLogo: partnerCldImageUrl('marquet-media/images/maa-gayatri-jewellers'),
+    lightLogo: '/protfolio_logo_light/maa-gayatri-jewellers.png',
+    darkLogo: '/protfolio_logo_dark/maa-gayatri-jewellers.png',
   },
 ] as const;
 
@@ -484,6 +479,10 @@ const DualRowLogoGrid = () => {
   const isMaaGayatriLogo =
     client.name === 'Maa Gayatri Jewellers' ||
     /^maa-gayatri-jewellers\.png$/i.test(lightBasename);
+  /** Only the on-disk light PNG is white line-art on transparent; inverting that makes it visible on cream. Do not invert remote/CDN variants or full-color art (would look “vanished”). */
+  const maaGayatriLightNeedsInvert =
+    client.lightLogo.startsWith('/') &&
+    /\/maa-gayatri-jewellers\.png$/i.test(client.lightLogo);
   /** Partner marks (transparent PNGs) — keep color / white art without row grayscale */
   const skipDarkMonochrome = isMaaGayatriLogo || isJalanPartner;
   
@@ -506,8 +505,7 @@ const DualRowLogoGrid = () => {
         imageClassName += ' invert';
       }
     }
-  } else if (isMaaGayatriLogo) {
-    // White line art on transparent → dark on cream
+  } else if (maaGayatriLightNeedsInvert) {
     imageClassName += ' filter invert';
   }
 
