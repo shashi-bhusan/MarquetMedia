@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build --webpack",
+    "build": "next build",
     "start": "next start",
-    "lint": "tsc --noEmit",
+    "lint": "tsc --noEmit -p tsconfig.ci.json",
     "upload-media": "node scripts/upload-to-cloudinary.js",
     "optimize-media": "npm run upload-media",
     "optimize-videos": "node scripts/optimize-videos.js",
