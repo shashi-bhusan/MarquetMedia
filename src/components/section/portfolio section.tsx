@@ -378,7 +378,7 @@ const clientLogosExtra = [
     name: 'Maa Gayatri Jewellers',
     /** Light: gold mark only. Dark: separate white-on-transparent file (not the light asset). */
     lightLogo: '/protfolio_logo_light/maa-gayatri-jewellers.png',
-    darkLogo: '/protfolio_logo_dark/maa-gayatri-mgj-white-logo.png?v=mgj6',
+    darkLogo: '/protfolio_logo_dark/maa-gayatri-mgj-white-logo.png?v=mgj7',
   },
 ] as const;
 
@@ -552,7 +552,7 @@ const DualRowLogoGrid = () => {
   const LogoBox = ({ client, index }: { client: typeof clientLogos[0]; index: number }) => {
     
   // Apply extra invert filter for specific frames in dark mode (21-24)
-  const darkBasename = client.darkLogo.split('/').pop() || '';
+  const darkBasename = (client.darkLogo.split('/').pop() || '').split('?')[0];
   const normalizedBasename = decodeURIComponent(darkBasename).replace(/\s+/g, ' ').trim();
 
   const isJalanPartner = client.name === 'JALAN';

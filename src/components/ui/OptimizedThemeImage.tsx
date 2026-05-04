@@ -62,23 +62,31 @@ const OptimizedThemeImage = ({
     setImageError(false);
   }, [imageUrl]);
 
+  /** Never size the skeleton with intrinsic `width`/`height` — large partner PNGs (e.g. 1080×1350) overflow the cell and break clipping (looks like a white slab + “bleed” from the next logo). */
+  const showBlurPlaceholder = !unoptimized;
+  const blurProps = showBlurPlaceholder
+    ? ({
+        placeholder: 'blur' as const,
+        blurDataURL:
+          'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWGRkrHB0f/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyJckliyjqTzSlT54b6bk+h0R//2Q==',
+      } as const)
+    : ({ placeholder: 'empty' as const } as const);
+
   return (
-    <div className="relative max-w-full overflow-hidden">
-      {/* Loading shimmer effect */}
+    <div className="relative inline-flex max-h-full min-h-0 min-w-0 max-w-full shrink-0 overflow-hidden">
       {(isLoading || !imageLoaded) && !imageError && (
-        <div 
-          className={`absolute inset-0 bg-gradient-to-r from-foreground/5 via-foreground/10 to-foreground/5 animate-pulse ${className}`}
-          style={{ width, height }}
+        <div
+          className="pointer-events-none absolute inset-0 z-[1] max-h-full max-w-full animate-pulse bg-gradient-to-r from-muted/20 via-muted/30 to-muted/20"
+          aria-hidden
         />
       )}
 
-      {/* Main image */}
       <Image
         src={imageUrl}
         alt={alt}
         width={width}
         height={height}
-        className={`transition-opacity duration-300 ${
+        className={`relative z-[2] transition-opacity duration-300 ${
           imageLoaded && !imageError ? 'opacity-100' : 'opacity-0'
         } ${className}`}
         priority={priority}
@@ -87,17 +95,12 @@ const OptimizedThemeImage = ({
         onError={handleError}
         unoptimized={unoptimized}
         quality={90}
-        placeholder="blur"
-        blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWGRkrHB0f/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyJckliyjqTzSlT54b6bk+h0R//2Q=="
+        {...blurProps}
       />
 
-      {/* Error fallback */}
       {imageError && (
-        <div 
-          className={`flex items-center justify-center bg-foreground/5 border border-foreground/10 ${className}`}
-          style={{ width, height }}
-        >
-          <span className="text-xs text-foreground/40">Failed to load</span>
+        <div className="absolute inset-0 z-[1] flex max-h-full max-w-full items-center justify-center bg-muted/10 px-2">
+          <span className="text-center text-xs text-foreground/40">Failed to load</span>
         </div>
       )}
     </div>
