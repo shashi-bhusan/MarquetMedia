@@ -376,9 +376,9 @@ const clientLogosExtra = [
   },
   {
     name: 'Maa Gayatri Jewellers',
-    /** Cache-bust so CDN/browser never serves an older binary at this path (was mistaken for “Jalan bleed”). */
-    lightLogo: '/protfolio_logo_light/maa-gayatri-jewellers.png?v=mgj4',
-    darkLogo: '/protfolio_logo_dark/maa-gayatri-jewellers.png?v=mgj4',
+    /** Light: gold mark only. Dark: separate white-on-transparent file (not the light asset). */
+    lightLogo: '/protfolio_logo_light/maa-gayatri-jewellers.png',
+    darkLogo: '/protfolio_logo_dark/maa-gayatri-mgj-white-logo.png?v=mgj6',
   },
 ] as const;
 
@@ -556,17 +556,17 @@ const DualRowLogoGrid = () => {
   const normalizedBasename = decodeURIComponent(darkBasename).replace(/\s+/g, ' ').trim();
 
   const isJalanPartner = client.name === 'JALAN';
-  /** JALAN keeps colour in dark row; Maa Gayatri uses the same grayscale stack as other marks (no extra invert on transparent gold — avoids halos/bleed). */
-  const skipDarkMonochrome = isJalanPartner;
-  
+  const isMaaGayatri = client.name === 'Maa Gayatri Jewellers';
+  /** JALAN keeps colour; Maa dark uses a dedicated white PNG — skip filters (grayscale/brightness was washing it into a solid white tile). */
+  const skipDarkMonochrome = isJalanPartner || isMaaGayatri;
+
   // Frame 23 should have ONLY grayscale + high brightness in dark mode (to appear white)
   const isFrame23 = /Frame\s*23\.png$/i.test(normalizedBasename);
   const shouldInvertDark = isDarkMode && /Frame\s*2[1-4]\.png$/i.test(normalizedBasename) && !isFrame23;
-  
-  const isMaaGayatri = client.name === 'Maa Gayatri Jewellers';
-  // Wide horizontal mark: do NOT use max-w-[160px] / h-32 (makes it tiny vs neighbours); fill cell width instead.
+
+  // Maa: light asset is wide; dark asset is portrait (1080×1350) — size by height + contain, no forced full width.
   let imageClassName = isMaaGayatri
-    ? 'w-full max-w-full h-auto max-h-[8rem] min-w-0 object-contain object-center transition-all duration-500 transform group-hover:scale-110 group-hover:opacity-100'
+    ? 'max-h-[7rem] w-auto max-w-[min(100%,14rem)] h-auto min-w-0 object-contain object-center transition-all duration-500 transform group-hover:scale-110 group-hover:opacity-100'
     : 'h-32 w-auto max-w-[160px] object-contain transition-all duration-500 transform group-hover:scale-110 group-hover:opacity-100';
   if (isDarkMode) {
     if (skipDarkMonochrome) {
@@ -583,9 +583,9 @@ const DualRowLogoGrid = () => {
     }
   }
 
-  /** Wide mark — intrinsic ratio for Next/Image (layout), display size comes from Tailwind above. */
-  const logoImgW = isMaaGayatri ? 784 : 280;
-  const logoImgH = isMaaGayatri ? 366 : 280;
+  /** Intrinsic dimensions for Next/Image (layout); Maa light ~784×366, Maa dark white mark 1080×1350. */
+  const logoImgW = isMaaGayatri ? (isDarkMode ? 1080 : 784) : 280;
+  const logoImgH = isMaaGayatri ? (isDarkMode ? 1350 : 366) : 280;
 
     return (
       <div 
