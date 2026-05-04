@@ -383,7 +383,7 @@ const clientLogosExtra = [
 
 const clientLogos = [...clientLogosFromArrays, ...clientLogosExtra];
 
-/** BTS strip — local `public/bts/` assets (staging); optional poster overrides Cloudinary thumbnail paths. */
+/** BTS strip — Cloudinary-backed `/bts/…` paths (mapped) plus optional local client clips; `posterSrc` optional. */
 type BtsVideoEntry = {
   id: number;
   videoSrc: string;
@@ -392,33 +392,82 @@ type BtsVideoEntry = {
   posterSrc?: string;
 };
 
+/** Original cinematic BTS (playback via `asset-mapping` → Cloudinary) + five new client clips appended. */
 const btsVideos: BtsVideoEntry[] = [
   {
     id: 1,
+    videoSrc: '/bts/IMG_0038.MOV',
+    title: 'Creative Process',
+    description: 'Behind the scenes of our creative workflow',
+  },
+  {
+    id: 2,
+    videoSrc: '/bts/IMG_0160.MOV',
+    title: 'Production Setup',
+    description: 'Setting up for the perfect shot',
+  },
+  {
+    id: 3,
+    videoSrc: '/bts/IMG_0397.MOV',
+    title: 'Team Collaboration',
+    description: 'Working together to bring ideas to life',
+  },
+  {
+    id: 4,
+    videoSrc: '/bts/IMG_1770.MOV',
+    title: 'Location Scouting',
+    description: 'Finding the perfect backdrop for our content',
+  },
+  {
+    id: 5,
+    videoSrc: '/bts/IMG_2538.MOV',
+    title: 'Equipment Setup',
+    description: 'Professional gear for professional results',
+  },
+  {
+    id: 6,
+    videoSrc: '/bts/IMG_3287.MOV',
+    title: 'Direction & Guidance',
+    description: 'Guiding talent through the creative process',
+  },
+  {
+    id: 7,
+    videoSrc: '/bts/IMG_7721.MOV',
+    title: 'Wrap Up',
+    description: 'Celebrating another successful project',
+  },
+  {
+    id: 8,
+    videoSrc: '/bts/C0442.MP4',
+    title: 'Final Cut',
+    description: 'Bringing everything together in post-production',
+  },
+  {
+    id: 9,
     videoSrc: '/bts/client-bts-1.mp4',
     title: 'Venue & night shoot',
     description: 'On location after dark — lighting, framing, and atmosphere.',
   },
   {
-    id: 2,
+    id: 10,
     videoSrc: '/bts/client-bts-2.mp4',
     title: 'Tabletop & editorial',
     description: 'Food, product, and story beats captured in one flowing setup.',
   },
   {
-    id: 3,
+    id: 11,
     videoSrc: '/bts/client-bts-3.mp4',
     title: 'Lens & detail',
     description: 'Macro passes and hero moments that sell texture and craft.',
   },
   {
-    id: 4,
+    id: 12,
     videoSrc: '/bts/client-bts-4.mp4',
     title: 'Drone & movement',
     description: 'Elevated angles and motion that open up the scene.',
   },
   {
-    id: 5,
+    id: 13,
     videoSrc: '/bts/client-bts-5.mp4',
     title: 'Aerial wrap',
     description: 'Wide landscape passes to close the story with scale.',
