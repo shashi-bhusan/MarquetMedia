@@ -553,10 +553,9 @@ const DualRowLogoGrid = () => {
   // Apply extra invert filter for specific frames in dark mode (21-24)
   const darkBasename = client.darkLogo.split('/').pop() || '';
   const normalizedBasename = decodeURIComponent(darkBasename).replace(/\s+/g, ' ').trim();
-  const lightBasename = decodeURIComponent(client.lightLogo.split('/').pop() || '').replace(/\s+/g, ' ').trim();
 
   const isJalanPartner = client.name === 'JALAN';
-  /** JALAN keeps colour in dark row; Maa Gayatri gold uses the same dark filters as other marks (grayscale + brightness + contrast → white-on-black). */
+  /** JALAN keeps colour in dark row; Maa Gayatri uses the same grayscale stack as other marks (no extra invert on transparent gold — avoids halos/bleed). */
   const skipDarkMonochrome = isJalanPartner;
   
   // Frame 23 should have ONLY grayscale + high brightness in dark mode (to appear white)
@@ -568,14 +567,11 @@ const DualRowLogoGrid = () => {
   if (isDarkMode) {
     if (skipDarkMonochrome) {
       // JALAN — keep colour in the dark marquee row
-    } else if (client.name === 'Maa Gayatri Jewellers') {
-      // Gold mark in light → monochrome white on black (same row language as Engine, etc.)
-      imageClassName += ' filter grayscale brightness-200 contrast-200 invert';
     } else if (isFrame23) {
       // Frame 23: only grayscale with very high brightness to appear white
       imageClassName += ' filter grayscale brightness-[3]';
     } else {
-      // Other frames: keep existing filters
+      // Other marks (including Maa Gayatri): same monochrome stack — avoid `invert` on gold+alpha (causes cream halos / neighbour bleed in some engines)
       imageClassName += ' filter grayscale brightness-200 contrast-200';
       if (shouldInvertDark) {
         imageClassName += ' invert';
@@ -583,21 +579,26 @@ const DualRowLogoGrid = () => {
     }
   }
 
+  const isMaaGayatri = client.name === 'Maa Gayatri Jewellers';
+  /** Wide mark — use real aspect so Next/Image layout matches art (reduces “squashed” look vs square 280×280). */
+  const logoImgW = isMaaGayatri ? 784 : 280;
+  const logoImgH = isMaaGayatri ? 366 : 280;
+
     return (
       <div 
         className="group relative overflow-hidden border-r border-t border-b border-border/40 hover:bg-foreground/5 transition-all duration-500 flex-shrink-0"
         style={{ width: 'min(60vw, 250px)', height: 'min(40vw, 150px)' }}
       >
-        <div className="p-8 h-full flex items-center justify-center relative">
+        <div className="p-8 h-full flex items-center justify-center relative overflow-hidden max-w-full isolate">
           {/* Logo */}
-          <div className="flex items-center justify-center">
+          <div className="flex items-center justify-center max-w-full overflow-hidden">
               <OptimizedThemeImage
                 lightSrc={client.lightLogo}
                 darkSrc={client.darkLogo}
                 isDarkMode={isDarkMode}
                 alt={client.name}
-                width={280}
-                height={280}
+                width={logoImgW}
+                height={logoImgH}
                 className={imageClassName}
                 preloadBoth={true}
               />

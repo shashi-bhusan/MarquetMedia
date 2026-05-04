@@ -60,7 +60,7 @@ const OptimizedThemeImage = ({
   }, [imageUrl]);
 
   return (
-    <div className="relative">
+    <div className="relative max-w-full overflow-hidden">
       {/* Loading shimmer effect */}
       {(isLoading || !imageLoaded) && !imageError && (
         <div 
