@@ -559,10 +559,6 @@ const DualRowLogoGrid = () => {
   const isMaaGayatriLogo =
     client.name === 'Maa Gayatri Jewellers' ||
     /^maa-gayatri-jewellers\.png$/i.test(lightBasename);
-  /** Only the on-disk light PNG is white line-art on transparent; inverting that makes it visible on cream. Do not invert remote/CDN variants or full-color art (would look “vanished”). */
-  const maaGayatriLightNeedsInvert =
-    client.lightLogo.startsWith('/') &&
-    /\/maa-gayatri-jewellers\.png$/i.test(client.lightLogo);
   /** Partner marks (transparent PNGs) — keep color / white art without row grayscale */
   const skipDarkMonochrome = isMaaGayatriLogo || isJalanPartner;
   
@@ -585,8 +581,6 @@ const DualRowLogoGrid = () => {
         imageClassName += ' invert';
       }
     }
-  } else if (maaGayatriLightNeedsInvert) {
-    imageClassName += ' filter invert';
   }
 
     return (
