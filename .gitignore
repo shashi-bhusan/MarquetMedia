@@ -25,6 +25,9 @@
 *.pem
 .allai/
 
+# Client-supplied source media (compressed copies live under public/)
+/bts videos/
+
 # debug
 npm-debug.log*
 yarn-debug.log*

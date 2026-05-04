@@ -383,15 +383,51 @@ const clientLogosExtra = [
 
 const clientLogos = [...clientLogosFromArrays, ...clientLogosExtra];
 
-const btsVideos = [
-  { id: 1, videoSrc: `${CLD_VIDEO_BASE}/IMG_0038.mp4`, title: 'Creative Process', description: 'Behind the scenes of our creative workflow' },
-  { id: 2, videoSrc: `${CLD_VIDEO_BASE}/IMG_0160.mp4`, title: 'Production Setup', description: 'Setting up for the perfect shot' },
-  { id: 3, videoSrc: `${CLD_VIDEO_BASE}/IMG_0397.mp4`, title: 'Team Collaboration', description: 'Working together to bring ideas to life' },
-  { id: 4, videoSrc: `${CLD_VIDEO_BASE}/IMG_1770.mp4`, title: 'Location Scouting', description: 'Finding the perfect backdrop for our content' },
-  { id: 5, videoSrc: `${CLD_VIDEO_BASE}/IMG_2538.mp4`, title: 'Equipment Setup', description: 'Professional gear for professional results' },
-  { id: 6, videoSrc: `${CLD_VIDEO_BASE}/IMG_3287.mp4`, title: 'Direction & Guidance', description: 'Guiding talent through the creative process' },
-  { id: 7, videoSrc: `${CLD_VIDEO_BASE}/IMG_7721.mp4`, title: 'Wrap Up', description: 'Celebrating another successful project' },
-  { id: 8, videoSrc: `${CLD_VIDEO_BASE}/C0442.mp4`, title: 'Final Cut', description: 'Bringing everything together in post-production' },
+/** BTS strip — local `public/bts/` assets (staging); optional poster overrides Cloudinary thumbnail paths. */
+type BtsVideoEntry = {
+  id: number;
+  videoSrc: string;
+  title: string;
+  description: string;
+  posterSrc?: string;
+};
+
+const btsVideos: BtsVideoEntry[] = [
+  {
+    id: 1,
+    videoSrc: '/bts/client-bts-1.mp4',
+    posterSrc: '/bts/image.png',
+    title: 'Venue & night shoot',
+    description: 'On location after dark — lighting, framing, and atmosphere.',
+  },
+  {
+    id: 2,
+    videoSrc: '/bts/client-bts-2.mp4',
+    posterSrc: '/bts/image.png',
+    title: 'Tabletop & editorial',
+    description: 'Food, product, and story beats captured in one flowing setup.',
+  },
+  {
+    id: 3,
+    videoSrc: '/bts/client-bts-3.mp4',
+    posterSrc: '/bts/image.png',
+    title: 'Lens & detail',
+    description: 'Macro passes and hero moments that sell texture and craft.',
+  },
+  {
+    id: 4,
+    videoSrc: '/bts/client-bts-4.mov',
+    posterSrc: '/bts/image.png',
+    title: 'Drone & movement',
+    description: 'Elevated angles and motion that open up the scene.',
+  },
+  {
+    id: 5,
+    videoSrc: '/bts/client-bts-5.mov',
+    posterSrc: '/bts/image.png',
+    title: 'Aerial wrap',
+    description: 'Wide landscape passes to close the story with scale.',
+  },
 ];
 
 // Behind the Scenes images data
@@ -576,11 +612,19 @@ const DualRowLogoGrid = () => {
 };
 
 // Simple BTS Video Component
-const SimpleBTSCard = ({ video, index }: { video: typeof btsVideos[0]; index: number }) => {
+const SimpleBTSCard = ({ video, index }: { video: BtsVideoEntry; index: number }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isInView, setIsInView] = useState(false);
   const playbackUrl = useMemo(() => resolveVideoPlaybackUrl(video.videoSrc), [video.videoSrc]);
-  const posterUrl = useMemo(() => resolveVideoPosterUrl(video.videoSrc), [video.videoSrc]);
+  const posterUrl = useMemo(
+    () => video.posterSrc ?? resolveVideoPosterUrl(video.videoSrc),
+    [video.videoSrc, video.posterSrc]
+  );
+  const videoMime = useMemo(() => {
+    const base = playbackUrl.split('?')[0].toLowerCase();
+    if (base.endsWith('.mov')) return 'video/quicktime';
+    return 'video/mp4';
+  }, [playbackUrl]);
 
   useEffect(() => {
     const videoElement = videoRef.current;
@@ -632,7 +676,7 @@ const SimpleBTSCard = ({ video, index }: { video: typeof btsVideos[0]; index: nu
         preload="metadata"
         poster={posterUrl}
       >
-        <source src={playbackUrl} type="video/mp4" />
+        <source src={playbackUrl} type={videoMime} />
       </video>
       
       {/* Simple recording indicator */}
