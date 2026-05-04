@@ -396,35 +396,30 @@ const btsVideos: BtsVideoEntry[] = [
   {
     id: 1,
     videoSrc: '/bts/client-bts-1.mp4',
-    posterSrc: '/bts/image.png',
     title: 'Venue & night shoot',
     description: 'On location after dark — lighting, framing, and atmosphere.',
   },
   {
     id: 2,
     videoSrc: '/bts/client-bts-2.mp4',
-    posterSrc: '/bts/image.png',
     title: 'Tabletop & editorial',
     description: 'Food, product, and story beats captured in one flowing setup.',
   },
   {
     id: 3,
     videoSrc: '/bts/client-bts-3.mp4',
-    posterSrc: '/bts/image.png',
     title: 'Lens & detail',
     description: 'Macro passes and hero moments that sell texture and craft.',
   },
   {
     id: 4,
     videoSrc: '/bts/client-bts-4.mov',
-    posterSrc: '/bts/image.png',
     title: 'Drone & movement',
     description: 'Elevated angles and motion that open up the scene.',
   },
   {
     id: 5,
     videoSrc: '/bts/client-bts-5.mov',
-    posterSrc: '/bts/image.png',
     title: 'Aerial wrap',
     description: 'Wide landscape passes to close the story with scale.',
   },
@@ -616,10 +611,12 @@ const SimpleBTSCard = ({ video, index }: { video: BtsVideoEntry; index: number }
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isInView, setIsInView] = useState(false);
   const playbackUrl = useMemo(() => resolveVideoPlaybackUrl(video.videoSrc), [video.videoSrc]);
-  const posterUrl = useMemo(
-    () => video.posterSrc ?? resolveVideoPosterUrl(video.videoSrc),
-    [video.videoSrc, video.posterSrc]
-  );
+  /** Do not use `/thumbnails/bts/client-bts-*.jpg` until those files exist — and never reuse `/bts/image.png` (same as PHOTO card). */
+  const posterAttr = useMemo(() => {
+    if (video.posterSrc) return video.posterSrc;
+    if (/\/bts\/client-bts-/i.test(video.videoSrc)) return null;
+    return resolveVideoPosterUrl(video.videoSrc);
+  }, [video.videoSrc, video.posterSrc]);
   const videoMime = useMemo(() => {
     const base = playbackUrl.split('?')[0].toLowerCase();
     if (base.endsWith('.mov')) return 'video/quicktime';
@@ -674,7 +671,7 @@ const SimpleBTSCard = ({ video, index }: { video: BtsVideoEntry; index: number }
         muted
         playsInline
         preload="metadata"
-        poster={posterUrl}
+        {...(posterAttr ? { poster: posterAttr } : {})}
       >
         <source src={playbackUrl} type={videoMime} />
       </video>
