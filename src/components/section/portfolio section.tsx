@@ -413,13 +413,13 @@ const btsVideos: BtsVideoEntry[] = [
   },
   {
     id: 4,
-    videoSrc: '/bts/client-bts-4.mov',
+    videoSrc: '/bts/client-bts-4.mp4',
     title: 'Drone & movement',
     description: 'Elevated angles and motion that open up the scene.',
   },
   {
     id: 5,
-    videoSrc: '/bts/client-bts-5.mov',
+    videoSrc: '/bts/client-bts-5.mp4',
     title: 'Aerial wrap',
     description: 'Wide landscape passes to close the story with scale.',
   },
