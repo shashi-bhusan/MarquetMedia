@@ -556,11 +556,8 @@ const DualRowLogoGrid = () => {
   const lightBasename = decodeURIComponent(client.lightLogo.split('/').pop() || '').replace(/\s+/g, ' ').trim();
 
   const isJalanPartner = client.name === 'JALAN';
-  const isMaaGayatriLogo =
-    client.name === 'Maa Gayatri Jewellers' ||
-    /^maa-gayatri-jewellers\.png$/i.test(lightBasename);
-  /** Partner marks (transparent PNGs) — keep color / white art without row grayscale */
-  const skipDarkMonochrome = isMaaGayatriLogo || isJalanPartner;
+  /** JALAN keeps colour in dark row; Maa Gayatri gold uses the same dark filters as other marks (grayscale + brightness + contrast → white-on-black). */
+  const skipDarkMonochrome = isJalanPartner;
   
   // Frame 23 should have ONLY grayscale + high brightness in dark mode (to appear white)
   const isFrame23 = /Frame\s*23\.png$/i.test(normalizedBasename);
@@ -570,7 +567,10 @@ const DualRowLogoGrid = () => {
   let imageClassName = 'h-32 w-auto max-w-[160px] object-contain transition-all duration-500 transform group-hover:scale-110 group-hover:opacity-100';
   if (isDarkMode) {
     if (skipDarkMonochrome) {
-      // Maa Gayatri + JALAN (theme-specific transparent PNGs)
+      // JALAN — keep colour in the dark marquee row
+    } else if (client.name === 'Maa Gayatri Jewellers') {
+      // Gold mark in light → monochrome white on black (same row language as Engine, etc.)
+      imageClassName += ' filter grayscale brightness-200 contrast-200 invert';
     } else if (isFrame23) {
       // Frame 23: only grayscale with very high brightness to appear white
       imageClassName += ' filter grayscale brightness-[3]';
