@@ -17,6 +17,8 @@ interface OptimizedThemeImageProps {
   onLoad?: () => void;
   onError?: () => void;
   preloadBoth?: boolean;
+  /** Skip `/_next/image` optimizer (helps wide partner PNGs avoid odd scaling / stale transforms). */
+  unoptimized?: boolean;
 }
 
 const OptimizedThemeImage = ({
@@ -31,7 +33,8 @@ const OptimizedThemeImage = ({
   sizes,
   onLoad,
   onError,
-  preloadBoth = true
+  preloadBoth = true,
+  unoptimized = false,
 }: OptimizedThemeImageProps) => {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
@@ -82,6 +85,7 @@ const OptimizedThemeImage = ({
         sizes={sizes}
         onLoad={handleLoad}
         onError={handleError}
+        unoptimized={unoptimized}
         quality={90}
         placeholder="blur"
         blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWGRkrHB0f/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyJckliyjqTzSlT54b6bk+h0R//2Q=="

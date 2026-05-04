@@ -376,8 +376,9 @@ const clientLogosExtra = [
   },
   {
     name: 'Maa Gayatri Jewellers',
-    lightLogo: '/protfolio_logo_light/maa-gayatri-jewellers.png',
-    darkLogo: '/protfolio_logo_dark/maa-gayatri-jewellers.png',
+    /** Cache-bust so CDN/browser never serves an older binary at this path (was mistaken for “Jalan bleed”). */
+    lightLogo: '/protfolio_logo_light/maa-gayatri-jewellers.png?v=mgj4',
+    darkLogo: '/protfolio_logo_dark/maa-gayatri-jewellers.png?v=mgj4',
   },
 ] as const;
 
@@ -562,8 +563,11 @@ const DualRowLogoGrid = () => {
   const isFrame23 = /Frame\s*23\.png$/i.test(normalizedBasename);
   const shouldInvertDark = isDarkMode && /Frame\s*2[1-4]\.png$/i.test(normalizedBasename) && !isFrame23;
   
-  // Build className - Frame 23 gets only grayscale + high brightness (appears white)
-  let imageClassName = 'h-32 w-auto max-w-[160px] object-contain transition-all duration-500 transform group-hover:scale-110 group-hover:opacity-100';
+  const isMaaGayatri = client.name === 'Maa Gayatri Jewellers';
+  // Wide horizontal mark: do NOT use max-w-[160px] / h-32 (makes it tiny vs neighbours); fill cell width instead.
+  let imageClassName = isMaaGayatri
+    ? 'w-full max-w-full h-auto max-h-[8rem] min-w-0 object-contain object-center transition-all duration-500 transform group-hover:scale-110 group-hover:opacity-100'
+    : 'h-32 w-auto max-w-[160px] object-contain transition-all duration-500 transform group-hover:scale-110 group-hover:opacity-100';
   if (isDarkMode) {
     if (skipDarkMonochrome) {
       // JALAN — keep colour in the dark marquee row
@@ -579,8 +583,7 @@ const DualRowLogoGrid = () => {
     }
   }
 
-  const isMaaGayatri = client.name === 'Maa Gayatri Jewellers';
-  /** Wide mark — use real aspect so Next/Image layout matches art (reduces “squashed” look vs square 280×280). */
+  /** Wide mark — intrinsic ratio for Next/Image (layout), display size comes from Tailwind above. */
   const logoImgW = isMaaGayatri ? 784 : 280;
   const logoImgH = isMaaGayatri ? 366 : 280;
 
@@ -589,10 +592,13 @@ const DualRowLogoGrid = () => {
         className="group relative overflow-hidden border-r border-t border-b border-border/40 hover:bg-foreground/5 transition-all duration-500 flex-shrink-0"
         style={{ width: 'min(60vw, 250px)', height: 'min(40vw, 150px)' }}
       >
-        <div className="p-8 h-full flex items-center justify-center relative overflow-hidden max-w-full isolate">
+        <div
+          className={`h-full flex items-center justify-center relative overflow-hidden max-w-full isolate min-w-0 ${isMaaGayatri ? 'px-2 py-5' : 'p-8'}`}
+        >
           {/* Logo */}
-          <div className="flex items-center justify-center max-w-full overflow-hidden">
+          <div className="flex w-full min-w-0 max-w-full items-center justify-center overflow-hidden">
               <OptimizedThemeImage
+                key={`${client.name}-${isDarkMode}-${client.lightLogo}-${client.darkLogo}`}
                 lightSrc={client.lightLogo}
                 darkSrc={client.darkLogo}
                 isDarkMode={isDarkMode}
@@ -601,6 +607,7 @@ const DualRowLogoGrid = () => {
                 height={logoImgH}
                 className={imageClassName}
                 preloadBoth={true}
+                unoptimized={isMaaGayatri}
               />
           </div>
 
