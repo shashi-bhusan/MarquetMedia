@@ -376,8 +376,8 @@ const clientLogosExtra = [
   },
   {
     name: 'Maa Gayatri Jewellers',
-    /** Light: gold mark only. Dark: separate white-on-transparent file (not the light asset). */
-    lightLogo: '/protfolio_logo_light/maa-gayatri-jewellers.png',
+    /** Light (`MGJ_Light.png`) and dark (`MGJ White logo.png`) are separate files under `public/protfolio_logo_{light,dark}/`. */
+    lightLogo: '/protfolio_logo_light/maa-gayatri-mgj-light-logo.png?v=mgj8',
     darkLogo: '/protfolio_logo_dark/maa-gayatri-mgj-white-logo.png?v=mgj7',
   },
 ] as const;
@@ -564,9 +564,11 @@ const DualRowLogoGrid = () => {
   const isFrame23 = /Frame\s*23\.png$/i.test(normalizedBasename);
   const shouldInvertDark = isDarkMode && /Frame\s*2[1-4]\.png$/i.test(normalizedBasename) && !isFrame23;
 
-  // Maa: light asset is wide; dark asset is portrait (1080×1350) — size by height + contain, no forced full width.
+  // Maa: light mark is wide (856×291); dark mark is portrait (1080×1350) — different Tailwind caps per theme.
   let imageClassName = isMaaGayatri
-    ? 'max-h-[7rem] w-auto max-w-[min(100%,14rem)] h-auto min-w-0 object-contain object-center transition-all duration-500 transform group-hover:scale-110 group-hover:opacity-100'
+    ? isDarkMode
+      ? 'max-h-[7rem] w-auto max-w-[min(100%,14rem)] h-auto min-w-0 object-contain object-center transition-all duration-500 transform group-hover:scale-110 group-hover:opacity-100'
+      : 'w-full max-w-full h-auto max-h-[8rem] min-w-0 object-contain object-center transition-all duration-500 transform group-hover:scale-110 group-hover:opacity-100'
     : 'h-32 w-auto max-w-[160px] object-contain transition-all duration-500 transform group-hover:scale-110 group-hover:opacity-100';
   if (isDarkMode) {
     if (skipDarkMonochrome) {
@@ -583,9 +585,9 @@ const DualRowLogoGrid = () => {
     }
   }
 
-  /** Intrinsic dimensions for Next/Image (layout); Maa light ~784×366, Maa dark white mark 1080×1350. */
-  const logoImgW = isMaaGayatri ? (isDarkMode ? 1080 : 784) : 280;
-  const logoImgH = isMaaGayatri ? (isDarkMode ? 1350 : 366) : 280;
+  /** Intrinsic dimensions for Next/Image layout; Maa light 856×291, Maa dark 1080×1350. */
+  const logoImgW = isMaaGayatri ? (isDarkMode ? 1080 : 856) : 280;
+  const logoImgH = isMaaGayatri ? (isDarkMode ? 1350 : 291) : 280;
 
     return (
       <div 

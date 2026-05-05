@@ -21,8 +21,8 @@ const uploads = [
     public_id: 'jalan_light',
   },
   {
-    local: 'public/protfolio_logo_light/maa-gayatri-jewellers.png',
-    public_id: 'maa-gayatri-jewellers',
+    local: 'public/protfolio_logo_light/maa-gayatri-mgj-light-logo.png',
+    public_id: 'maa-gayatri-mgj-light',
   },
   {
     local: 'public/protfolio_logo_dark/maa-gayatri-mgj-white-logo.png',
