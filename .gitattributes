@@ -2,5 +2,6 @@
 *.mov filter=lfs diff=lfs merge=lfs -text
 *.mp4 filter=lfs diff=lfs merge=lfs -text
 *.MP4 filter=lfs diff=lfs merge=lfs -text
-# Hero must ship as a real binary on Vercel (Git LFS objects are not available in CI).
+# Hero + client BTS must ship as real binaries on Vercel (Git LFS objects are not available in CI).
 public/marquetmedia.mp4 !filter !diff !merge
+public/bts/client-bts-*.mp4 !filter !diff !merge
