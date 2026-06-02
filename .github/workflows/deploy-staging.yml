@@ -27,9 +27,9 @@ jobs:
           fi
 
       - uses: actions/checkout@v4
-        with:
-          # *.mp4 / *.MOV in public/ are Git LFS — without this, CI uploads ~130B pointer files.
-          lfs: true
+        # Do NOT enable lfs: true — GitHub LFS objects for legacy *.MOV/*.mp4 are missing on
+        # spnsrk/marquetmedia (fetch fails exit 2). Cinematic BTS plays via Cloudinary mapping;
+        # client-bts-*.mp4 are committed as normal git blobs.
 
       - uses: actions/setup-node@v4
         with:
