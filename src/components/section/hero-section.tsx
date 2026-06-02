@@ -2,7 +2,6 @@
 'use client';
 
 import { useRef, useEffect, useState, useMemo } from 'react';
-import { resolveVideoPlaybackUrl, resolveVideoPosterUrl } from '@/lib/resolve-video-url';
 import Image from 'next/image';
 import { ProfessionalButton } from '@/components/ui/professional-button';
 import { useScrollAnimations, ScrollAnimations } from '@/components/ScrollAnimations';
@@ -17,8 +16,9 @@ export default function HeroSection() {
   /** True when hero video fails to load/decode — keep image fallback */
   const [videoError, setVideoError] = useState(false);
 
-  const heroVideoUrl = useMemo(() => resolveVideoPlaybackUrl('/marquetmedia.mp4'), []);
-  const heroPosterUrl = useMemo(() => resolveVideoPosterUrl('/marquetmedia.mp4'), []);
+  /** New hero upload (720×1280 portrait) — served from `public/`; `object-cover` crops to full-width cinematic frame. */
+  const heroVideoUrl = useMemo(() => '/marquetmedia.mp4?v=hero2026', []);
+  const heroPosterUrl = useMemo(() => '/thumbnails/hero/marquetmedia.jpg', []);
   const [splashTimeout, setSplashTimeout] = useState<NodeJS.Timeout | null>(null);
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
@@ -376,7 +376,7 @@ export default function HeroSection() {
           loop
           playsInline
           preload="metadata"
-          className={`w-full h-full object-cover transition-opacity duration-1000 ${videoReady && !videoError ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute inset-0 h-full w-full min-h-full min-w-full object-cover object-center transition-opacity duration-1000 ${videoReady && !videoError ? 'opacity-100' : 'opacity-0'}`}
           poster={heroPosterUrl}
           onCanPlay={handleVideoCanPlay}
           onError={() => setVideoError(true)}
