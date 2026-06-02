@@ -393,7 +393,7 @@ type BtsVideoEntry = {
   posterSrc?: string;
 };
 
-/** BTS carousel — removed IMG_0038, IMG_0160, IMG_1770, client-bts-1 per user request. */
+/** BTS carousel — removed 4, added 3 new videos. Total: 12 videos + 1 image = 13 items. */
 const btsVideos: BtsVideoEntry[] = [
   {
     id: 1,
@@ -448,6 +448,24 @@ const btsVideos: BtsVideoEntry[] = [
     videoSrc: '/bts/client-bts-5.mp4',
     title: 'Aerial wrap',
     description: 'Wide landscape passes to close the story with scale.',
+  },
+  {
+    id: 10,
+    videoSrc: '/bts/client-bts-new-1.mp4',
+    title: 'On set',
+    description: 'Behind the lens — direction, framing, and the flow of a live shoot.',
+  },
+  {
+    id: 11,
+    videoSrc: '/bts/client-bts-new-2.mp4',
+    title: 'Location & atmosphere',
+    description: 'Venue, light, and mood captured in motion.',
+  },
+  {
+    id: 12,
+    videoSrc: '/bts/client-bts-new-3.mp4',
+    title: 'Craft in detail',
+    description: 'Close passes and hero moments that sell texture and story.',
   },
 ];
 
