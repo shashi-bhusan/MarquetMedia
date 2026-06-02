@@ -549,18 +549,21 @@ const DualRowLogoGrid = () => {
 
   const isJalanPartner = client.name === 'JALAN';
   const isMaaGayatri = client.name === 'Maa Gayatri Jewellers';
-  /** JALAN keeps colour; Maa dark uses a dedicated white PNG — skip filters (grayscale/brightness was washing it into a solid white tile). */
-  const skipDarkMonochrome = isJalanPartner || isMaaGayatri;
+  const isEylex = /eylex\.png$/i.test(normalizedBasename);
+  const isSigma = /whatsapp\.png$/i.test(normalizedBasename);
+  /** JALAN keeps colour; Maa/Eylex/Sigma dark use dedicated white PNGs — skip filters. */
+  const skipDarkMonochrome = isJalanPartner || isMaaGayatri || isEylex || isSigma;
 
   // Frame 23 should have ONLY grayscale + high brightness in dark mode (to appear white)
   const isFrame23 = /Frame\s*23\.png$/i.test(normalizedBasename);
   const shouldInvertDark = isDarkMode && /Frame\s*2[1-4]\.png$/i.test(normalizedBasename) && !isFrame23;
 
-  // Maa: light mark is wide (856×291); dark mark is portrait (1080×1350) — different Tailwind caps per theme.
-  let imageClassName = isMaaGayatri
-    ? isDarkMode
-      ? 'max-h-[7rem] w-auto max-w-[min(100%,14rem)] h-auto min-w-0 object-contain object-center transition-all duration-500 transform group-hover:scale-110 group-hover:opacity-100'
-      : 'w-full max-w-full h-auto max-h-[8rem] min-w-0 object-contain object-center transition-all duration-500 transform group-hover:scale-110 group-hover:opacity-100'
+  // Logos with different aspect ratios between light/dark need consistent visual sizing
+  const hasCustomSizing = isMaaGayatri || isEylex || isSigma;
+  
+  // Consistent max-height (6rem) for logos with varying aspect ratios; width auto-adjusts
+  let imageClassName = hasCustomSizing
+    ? 'max-h-[6rem] w-auto max-w-[180px] h-auto min-w-0 object-contain object-center transition-all duration-500 transform group-hover:scale-110 group-hover:opacity-100'
     : 'h-32 w-auto max-w-[160px] object-contain transition-all duration-500 transform group-hover:scale-110 group-hover:opacity-100';
   if (isDarkMode) {
     if (skipDarkMonochrome) {
@@ -577,9 +580,9 @@ const DualRowLogoGrid = () => {
     }
   }
 
-  /** Intrinsic dimensions for Next/Image layout; Maa light 856×291, Maa dark 1080×1350. */
-  const logoImgW = isMaaGayatri ? (isDarkMode ? 1080 : 856) : 280;
-  const logoImgH = isMaaGayatri ? (isDarkMode ? 1350 : 291) : 280;
+  /** Intrinsic dimensions for Next/Image layout based on actual file sizes */
+  const logoImgW = hasCustomSizing ? 280 : 280;
+  const logoImgH = hasCustomSizing ? 280 : 280;
 
     return (
       <div 
@@ -587,7 +590,7 @@ const DualRowLogoGrid = () => {
         style={{ width: 'min(60vw, 250px)', height: 'min(40vw, 150px)' }}
       >
         <div
-          className={`h-full flex items-center justify-center relative overflow-hidden max-w-full isolate min-w-0 ${isMaaGayatri ? 'px-2 py-5' : 'p-8'}`}
+          className={`h-full flex items-center justify-center relative overflow-hidden max-w-full isolate min-w-0 ${hasCustomSizing ? 'px-3 py-4' : 'p-8'}`}
         >
           {/* Logo */}
           <div className="flex w-full min-w-0 max-w-full items-center justify-center overflow-hidden">
@@ -601,7 +604,7 @@ const DualRowLogoGrid = () => {
                 height={logoImgH}
                 className={imageClassName}
                 preloadBoth={true}
-                unoptimized={isMaaGayatri}
+                unoptimized={hasCustomSizing}
               />
           </div>
 
