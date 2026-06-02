@@ -17,7 +17,7 @@ export default function HeroSection() {
   const [videoError, setVideoError] = useState(false);
 
   /** New hero upload (720×1280 portrait) — served from `public/`; `object-cover` crops to full-width cinematic frame. */
-  const heroVideoUrl = useMemo(() => '/marquetmedia.mp4?v=hero2026', []);
+  const heroVideoUrl = useMemo(() => '/marquetmedia.mp4?v=hero2026v2', []);
   const heroPosterUrl = useMemo(() => '/thumbnails/hero/marquetmedia.jpg', []);
   const [splashTimeout, setSplashTimeout] = useState<NodeJS.Timeout | null>(null);
   const [loadingProgress, setLoadingProgress] = useState(0);
