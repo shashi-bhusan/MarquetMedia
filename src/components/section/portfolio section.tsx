@@ -393,11 +393,7 @@ type BtsVideoEntry = {
   posterSrc?: string;
 };
 
-/**
- * BTS carousel — prod had 8 Cloudinary clips + 5 client MP4s + 1 still = 14 slots.
- * Remove four client clips (old 1–4), add three new uploads (BTS1–3), keep client-bts-5 + all eight Cloudinary.
- * Total: 12 videos + 1 image = 13 carousel items.
- */
+/** Original cinematic BTS (playback via `asset-mapping` → Cloudinary) + five new client clips appended. */
 const btsVideos: BtsVideoEntry[] = [
   {
     id: 1,
@@ -449,24 +445,30 @@ const btsVideos: BtsVideoEntry[] = [
   },
   {
     id: 9,
-    videoSrc: '/bts/client-bts-1.mp4?v=bts2026',
-    title: 'On set',
-    description: 'Behind the lens — direction, framing, and the flow of a live shoot.',
+    videoSrc: '/bts/client-bts-1.mp4',
+    title: 'Venue & night shoot',
+    description: 'On location after dark — lighting, framing, and atmosphere.',
   },
   {
     id: 10,
-    videoSrc: '/bts/client-bts-2.mp4?v=bts2026',
-    title: 'Location & atmosphere',
-    description: 'Venue, light, and mood captured in motion.',
+    videoSrc: '/bts/client-bts-2.mp4',
+    title: 'Tabletop & editorial',
+    description: 'Food, product, and story beats captured in one flowing setup.',
   },
   {
     id: 11,
-    videoSrc: '/bts/client-bts-3.mp4?v=bts2026',
-    title: 'Craft in detail',
-    description: 'Close passes and hero moments that sell texture and story.',
+    videoSrc: '/bts/client-bts-3.mp4',
+    title: 'Lens & detail',
+    description: 'Macro passes and hero moments that sell texture and craft.',
   },
   {
     id: 12,
+    videoSrc: '/bts/client-bts-4.mp4',
+    title: 'Drone & movement',
+    description: 'Elevated angles and motion that open up the scene.',
+  },
+  {
+    id: 13,
     videoSrc: '/bts/client-bts-5.mp4',
     title: 'Aerial wrap',
     description: 'Wide landscape passes to close the story with scale.',
