@@ -393,71 +393,51 @@ type BtsVideoEntry = {
   posterSrc?: string;
 };
 
-/** Original cinematic BTS (playback via `asset-mapping` → Cloudinary) + three client clips. */
+/**
+ * BTS carousel: Cloudinary-backed legacy clips + three local client uploads.
+ * Removed IMG_0038 / IMG_0160 / IMG_1770 / IMG_3287 — those Cloudinary assets were
+ * Anardana / venue BTS (still showed after client-bts swap; not the new BTS1–3 files).
+ */
 const btsVideos: BtsVideoEntry[] = [
   {
     id: 1,
-    videoSrc: '/bts/IMG_0038.MOV',
-    title: 'Creative Process',
-    description: 'Behind the scenes of our creative workflow',
-  },
-  {
-    id: 2,
-    videoSrc: '/bts/IMG_0160.MOV',
-    title: 'Production Setup',
-    description: 'Setting up for the perfect shot',
-  },
-  {
-    id: 3,
     videoSrc: '/bts/IMG_0397.MOV',
     title: 'Team Collaboration',
     description: 'Working together to bring ideas to life',
   },
   {
-    id: 4,
-    videoSrc: '/bts/IMG_1770.MOV',
-    title: 'Location Scouting',
-    description: 'Finding the perfect backdrop for our content',
-  },
-  {
-    id: 5,
+    id: 2,
     videoSrc: '/bts/IMG_2538.MOV',
     title: 'Equipment Setup',
     description: 'Professional gear for professional results',
   },
   {
-    id: 6,
-    videoSrc: '/bts/IMG_3287.MOV',
-    title: 'Direction & Guidance',
-    description: 'Guiding talent through the creative process',
-  },
-  {
-    id: 7,
+    id: 3,
     videoSrc: '/bts/IMG_7721.MOV',
     title: 'Wrap Up',
     description: 'Celebrating another successful project',
   },
   {
-    id: 8,
+    id: 4,
     videoSrc: '/bts/C0442.MP4',
     title: 'Final Cut',
     description: 'Bringing everything together in post-production',
   },
   {
-    id: 9,
-    videoSrc: '/bts/client-bts-1.mp4',
+    id: 5,
+    videoSrc: '/bts/client-bts-1.mp4?v=bts2026',
     title: 'On set',
     description: 'Behind the lens — direction, framing, and the flow of a live shoot.',
   },
   {
-    id: 10,
-    videoSrc: '/bts/client-bts-2.mp4',
+    id: 6,
+    videoSrc: '/bts/client-bts-2.mp4?v=bts2026',
     title: 'Location & atmosphere',
     description: 'Venue, light, and mood captured in motion.',
   },
   {
-    id: 11,
-    videoSrc: '/bts/client-bts-3.mp4',
+    id: 7,
+    videoSrc: '/bts/client-bts-3.mp4?v=bts2026',
     title: 'Craft in detail',
     description: 'Close passes and hero moments that sell texture and story.',
   },

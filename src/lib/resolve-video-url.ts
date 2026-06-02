@@ -13,7 +13,7 @@ const posters = assetMapping.posters as Record<string, string>;
 
 /** e.g. /reel-1.mp4 → reel-1, /bts/IMG_0038.MOV → IMG_0038, /marquetmedia.mp4 → marquetmedia */
 export function videoAssetKeyFromLocalPath(localPath: string): string | null {
-  const p = decodeURIComponent(localPath).replace(/\\/g, '/');
+  const p = decodeURIComponent(localPath).replace(/\\/g, '/').split('?')[0];
   const reel = p.match(/\/reel-(\d+)\.mp4$/i);
   if (reel) return `reel-${reel[1]}`;
   const bts = p.match(/\/bts\/([^/]+?)\.(MOV|MP4|mov|mp4)$/i);
