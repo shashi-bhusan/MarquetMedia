@@ -58,21 +58,21 @@ export default function MediaCarousel({ items, className = "" }: MediaCarouselPr
       className={`relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-muted/20 group ${className}`}
     >
       {/* Media Display */}
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 flex items-center justify-center bg-black/5 dark:bg-white/5">
         {currentItem.type === "image" ? (
           <Image
             src={currentItem.src}
             alt={currentItem.alt || "Client media"}
             fill
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
+            className="object-contain transition-transform duration-700 group-hover:scale-105 p-2"
             sizes="(max-width: 768px) 100vw, 50vw"
           />
         ) : (
-          <div className="relative w-full h-full">
+          <div className="relative w-full h-full flex items-center justify-center">
             <video
               ref={videoRef}
               src={currentItem.src}
-              className="w-full h-full object-cover"
+              className="max-w-full max-h-full object-contain"
               playsInline
               loop
               muted
