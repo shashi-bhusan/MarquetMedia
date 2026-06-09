@@ -103,17 +103,17 @@ export default function MediaCarousel({ items, className = "" }: MediaCarouselPr
         <>
           <button
             onClick={goToPrev}
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 dark:bg-black/70 flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 hover:bg-white dark:hover:bg-black"
+            className="absolute left-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/80 dark:bg-white/90 flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 hover:bg-black dark:hover:bg-white border border-white/20 dark:border-black/20"
             aria-label="Previous"
           >
-            <ChevronLeft className="w-5 h-5 text-foreground" />
+            <ChevronLeft className="w-6 h-6 text-white dark:text-black" />
           </button>
           <button
             onClick={goToNext}
-            className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 dark:bg-black/70 flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 hover:bg-white dark:hover:bg-black"
+            className="absolute right-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/80 dark:bg-white/90 flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 hover:bg-black dark:hover:bg-white border border-white/20 dark:border-black/20"
             aria-label="Next"
           >
-            <ChevronRight className="w-5 h-5 text-foreground" />
+            <ChevronRight className="w-6 h-6 text-white dark:text-black" />
           </button>
         </>
       )}

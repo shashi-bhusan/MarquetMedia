@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import MediaCarousel, { MediaItem } from "@/components/ui/media-carousel";
-import { Calendar, ArrowRight } from "lucide-react";
+import { Calendar } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -87,7 +87,6 @@ const clientsData: ClientData[] = [
       "The launch campaign for Jerry Land was designed to introduce a one-of-a-kind family entertainment destination that brings together fun, gaming, dining, and memorable experiences under one roof. Through a strategic mix of digital promotions, engaging content, influencer collaborations, and targeted outreach, the campaign generated significant excitement among families, children, and young audiences ahead of the launch. The buzz created around the brand translated into strong footfall, high engagement, and widespread awareness within the city. By highlighting Jerry Land's unique blend of arcade games, interactive attractions, celebrations, and café experiences, the campaign successfully positioned it as a go-to destination for family entertainment and leisure.",
     media: [
       { src: "/Blogs/Jerry Land.1 webp", type: "image" },
-      { src: "/Blogs/Jerry Land 2.MOV", type: "video" },
       { src: "/Blogs/Jerryland 3.webp", type: "image" },
     ],
   },
@@ -179,17 +178,9 @@ function ClientSection({ client, index, isReversed }: ClientSectionProps) {
       </div>
 
       {/* Description */}
-      <p className="font-montserrat text-base md:text-lg text-foreground/70 leading-relaxed mb-8">
+      <p className="font-montserrat text-base md:text-lg text-foreground/70 leading-relaxed">
         {client.description}
       </p>
-
-      {/* CTA */}
-      <div className="flex items-center gap-2 text-foreground/80 hover:text-foreground transition-colors cursor-pointer group">
-        <span className="font-montserrat text-sm uppercase tracking-wider font-medium">
-          View Case Study
-        </span>
-        <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-      </div>
     </div>
   );
 
