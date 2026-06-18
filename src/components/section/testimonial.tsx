@@ -15,6 +15,7 @@ const clientLogoMapping = {
   "Jerry Land": { lightLogo: '/protfolio_logo_light/1.png', darkLogo: '/protfolio_logo_dark/1.png' },
   "Minu Enhance Developers": { lightLogo: '/protfolio_logo_light/Frame 9.png', darkLogo: '/protfolio_logo_dark/Frame 9.png' },
   "FirstCry.com": { lightLogo: '/protfolio_logo_light/Frame 2.png', darkLogo: '/protfolio_logo_dark/Frame 2.png' },
+  "Rollick": { lightLogo: '/protfolio_logo_light/rollick_Logo_light.png', darkLogo: '/protfolio_logo_dark/rollick_Logo_dark.png' },
 };
 
 // Testimonial data - Client reviews from provided content
@@ -46,6 +47,10 @@ const testimonials = [
   {
     brand: "FirstCry.com",
     review: "Working with Marquet Media has been a breath of fresh air. They are always ahead of the curve — constantly tapping into the latest trends, moments, and formats that connect with our audience. Their UGC-led approach brought authenticity to our campaigns and drove outstanding results — from increased awareness to real, measurable footfall across locations. The team's ability to blend creativity with performance is unmatched. We couldn't have asked for a better digital partner!"
+  },
+  {
+    brand: "Rollick",
+    review: "Working with Rohini and her team was a great experience. The team was professional, cooperative, and highly creative throughout the shoot. The content beautifully captured our factory, production process, and hygiene standards, helping us showcase our brand with more transparency and trust. The video quality, editing, creative execution, and use of drone shots were impressive. The overall output was excellent and aligned well with our vision, delivering high-quality content that reflects the brand's standards. We appreciate the team's efforts and dedication and look forward to more collaborations in the future."
   }
 ];
 

@@ -19,7 +19,7 @@ interface ClientData {
 const clientsData: ClientData[] = [
   {
     id: "saraswaan",
-    name: "Saraswaan Jewellers",
+    name: "Saraswaan",
     launchDate: "October 2023",
     description:
       "The launch of Saraswaan was meticulously planned and executed to establish the brand as a distinguished name in the luxury jewellery segment. From strategic planning and brand positioning to creative production and integrated marketing, every aspect of the campaign was designed to create a powerful market debut. The launch encompassed a comprehensive mix of digital promotions, radio advertising, outdoor hoardings, high-impact creative assets, and end-to-end event execution, ensuring maximum visibility across audiences and communication channels. Through compelling storytelling, premium visual production, and a well-orchestrated launch event, the campaign generated significant excitement, strong public engagement, and exceptional footfall during the opening phase. The successful launch not only created widespread brand awareness but also positioned Saraswaan as a contemporary destination that seamlessly blends heritage, craftsmanship, and modern elegance.",
@@ -32,7 +32,7 @@ const clientsData: ClientData[] = [
   },
   {
     id: "mocha-ranchi",
-    name: "Mocha Ranchi",
+    name: "Mocha Cafe & Bar",
     launchDate: "January 2020",
     description:
       "The launch of Mocha Ranchi was strategically designed to establish the brand as a vibrant lifestyle, cafe, and dining destination in the city. From campaign strategy and brand positioning to creative production and launch execution, every element was crafted to generate excitement and anticipation ahead of the opening. The campaign leveraged a comprehensive mix of professional shoots, radio advertising, outdoor hoardings, digital promotions, content-driven marketing, influencer engagement, and on-ground branding to maximize visibility and audience reach. Through impactful storytelling and integrated marketing efforts, the launch created significant buzz, attracted a large audience, and drove substantial footfall during the opening phase. The campaign successfully positioned Mocha Ranchi as a go-to destination for memorable dining experiences, social gatherings, and contemporary café culture, creating a strong market presence and lasting brand recall from day one.",
@@ -44,7 +44,7 @@ const clientsData: ClientData[] = [
   },
   {
     id: "mocha-tatanagar",
-    name: "Mocha Tatanagar",
+    name: "Mocha Cafe & Bar Tatanagar",
     launchDate: "November 2023",
     description:
       "The launch of Mocha Tatanagar was designed to introduce a premium cafe and bar experience to the city, creating excitement and anticipation among food lovers and lifestyle audiences. Through strategic launch communication, engaging digital campaigns, and impactful promotional activities, the brand quickly captured attention and built strong market awareness. The campaign generated substantial audience interest, drove significant footfall during the opening phase, and established Mocha Tatanagar as a vibrant destination for dining, social gatherings, and nightlife. By highlighting its unique ambience, curated menu, and elevated customer experience, the launch successfully positioned the brand as a preferred social hotspot in the city.",
@@ -68,7 +68,7 @@ const clientsData: ClientData[] = [
   },
   {
     id: "swarnabhumi",
-    name: "Swarnabhumi Ranchi",
+    name: "Swarna Bhumi",
     launchDate: "October 2019",
     description:
       "The launch campaign for Swarnabhumi was crafted to establish the venue as a premier destination for weddings, celebrations, corporate events, and social gatherings. Through strategic marketing, engaging visual storytelling, digital promotions, and targeted audience outreach, the campaign generated strong anticipation and excitement among event planners, families, and businesses. The launch created significant buzz in the market, attracted a high volume of inquiries and venue visits, and positioned Swarnabhumi as a sophisticated event space known for its grandeur, versatility, and exceptional hospitality. By showcasing the venue's elegant ambience and memorable event experiences, the campaign successfully built awareness and a strong presence from day one.",
@@ -92,7 +92,7 @@ const clientsData: ClientData[] = [
   },
   {
     id: "mcdonalds",
-    name: "McDonald's",
+    name: "McDonald's Jharkhand",
     launchDate: "June 2025",
     description:
       "The launch of McDonald's was executed through a strategically planned, high-impact campaign designed to generate anticipation, maximize visibility, and drive strong footfall from day one. From launch strategy and promotional planning to creative production and on-ground execution, every aspect of the campaign was tailored to create a memorable market entry. The campaign leveraged a powerful mix of radio advertising, outdoor hoardings, digital marketing, influencer advertisements, influencer meetups, professional shoots, social media promotions, and launch-day activations to build widespread excitement across the city. By engaging leading content creators and local influencers, the campaign amplified brand reach, generated authentic audience engagement, and created significant pre-launch buzz. The launch successfully attracted families, young consumers, and food enthusiasts, resulting in strong opening-day participation and extensive brand awareness. Combining McDonald's global appeal with localized marketing initiatives, the campaign delivered a highly successful launch and reinforced the brand's position as a preferred quick-service dining destination.",
@@ -258,7 +258,7 @@ export default function ClientShowcase() {
         <div className="mt-12 flex items-center justify-center gap-8 md:gap-12">
           <div className="text-center">
             <span className="block font-baskerville text-4xl md:text-5xl font-bold text-foreground">
-              {clientsData.length}+
+              10+
             </span>
             <span className="font-montserrat text-sm uppercase tracking-wider text-foreground/50">
               Brands Launched
@@ -276,7 +276,7 @@ export default function ClientShowcase() {
           <div className="w-px h-12 bg-border/50" />
           <div className="text-center">
             <span className="block font-baskerville text-4xl md:text-5xl font-bold text-foreground">
-              5+
+              8+
             </span>
             <span className="font-montserrat text-sm uppercase tracking-wider text-foreground/50">
               Years Experience
