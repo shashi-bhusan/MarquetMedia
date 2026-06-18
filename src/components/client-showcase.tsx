@@ -49,7 +49,7 @@ const clientsData: ClientData[] = [
     description:
       "The launch of Mocha Tatanagar was designed to introduce a premium cafe and bar experience to the city, creating excitement and anticipation among food lovers and lifestyle audiences. Through strategic launch communication, engaging digital campaigns, and impactful promotional activities, the brand quickly captured attention and built strong market awareness. The campaign generated substantial audience interest, drove significant footfall during the opening phase, and established Mocha Tatanagar as a vibrant destination for dining, social gatherings, and nightlife. By highlighting its unique ambience, curated menu, and elevated customer experience, the launch successfully positioned the brand as a preferred social hotspot in the city.",
     media: [
-      { src: "/Blogs/Mocha-Tata-1-.jpeg", type: "image" },
+      { src: "/Blogs/Mocha-Tata-1-new.jpg", type: "image" },
       { src: "/Blogs/Mocha-Tata-2.jpeg", type: "image" },
       { src: "/Blogs/Mocha-tata-3.jpeg", type: "image" },
     ],
