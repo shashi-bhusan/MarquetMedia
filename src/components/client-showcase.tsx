@@ -62,8 +62,8 @@ const clientsData: ClientData[] = [
       "The launch of Anardana marked the arrival of Delhi's renowned restaurant chain in Ranchi, with a campaign strategically designed to build anticipation, drive engagement, and establish the brand as a premier destination for dining and social experiences. Leveraging a powerful mix of radio promotions, influencer collaborations, digital storytelling, and targeted marketing initiatives, the campaign generated widespread excitement across the city ahead of the launch. The results reflected the campaign's impact, delivering over 1.25 million engagements through radio activations, 1.5 million+ views through a carefully curated influencer network, and more than 200 walk-ins on launch day alone. By highlighting Anardana's distinctive ambience, exceptional culinary offerings, and vibrant atmosphere, the campaign successfully attracted families, food enthusiasts, and social diners alike, positioning the brand as one of Ranchi's most anticipated hospitality launches and creating a strong market presence from day one.",
     media: [
       { src: "/Blogs/Anardana-1-.png", type: "image" },
-      { src: "/Blogs/Anardana-2.mp4", type: "video" },
-      { src: "/Blogs/Anardana-3.mp4", type: "video" },
+      { src: "/Blogs/Anardana-2-new.jpg", type: "image" },
+      { src: "/Blogs/Anardana-3-new.jpg", type: "image" },
     ],
   },
   {
