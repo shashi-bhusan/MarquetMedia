@@ -37,7 +37,7 @@ const clientsData: ClientData[] = [
     description:
       "The launch of Mocha Ranchi was strategically designed to establish the brand as a vibrant lifestyle, cafe, and dining destination in the city. From campaign strategy and brand positioning to creative production and launch execution, every element was crafted to generate excitement and anticipation ahead of the opening. The campaign leveraged a comprehensive mix of professional shoots, radio advertising, outdoor hoardings, digital promotions, content-driven marketing, influencer engagement, and on-ground branding to maximize visibility and audience reach. Through impactful storytelling and integrated marketing efforts, the launch created significant buzz, attracted a large audience, and drove substantial footfall during the opening phase. The campaign successfully positioned Mocha Ranchi as a go-to destination for memorable dining experiences, social gatherings, and contemporary café culture, creating a strong market presence and lasting brand recall from day one.",
     media: [
-      { src: "/Blogs/Mocha-ranchi-1-.webp", type: "image" },
+      { src: "/Blogs/Mocha-ranchi-1-new.jpg", type: "image" },
       { src: "/Blogs/Mocha-Ranchi-2.jpeg", type: "image" },
       { src: "/Blogs/Mocha-ranchi-3.jpeg", type: "image" },
     ],
