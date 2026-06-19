@@ -267,7 +267,7 @@ const portfolioReels = [
   },
   {
     id: 3,
-    videoSrc: `${CLD_VIDEO_BASE}/reel-2.mp4`,
+    videoSrc: '/portfolio/our-work-speak-3.mp4',
     instagramUrl: 'https://www.instagram.com/reel/DHfz1XlygVw/',
     title: 'INFLUENCER COLLABORATION',
     description: 'AUTHENTIC PARTNERSHIPS WITH CONTENT CREATORS THAT DRIVE REAL RESULTS.',
@@ -291,7 +291,7 @@ const portfolioReels = [
   },
   {
     id: 7,
-    videoSrc: `${CLD_VIDEO_BASE}/reel-3.mp4`,
+    videoSrc: '/portfolio/our-work-speak-6.mp4',
     instagramUrl: 'https://www.instagram.com/reel/DHfz1XlygVw/',
     title: 'CONTENT CREATION',
     description: 'HIGH-IMPACT CONTENT THAT DRIVES ENGAGEMENT AND CONVERSIONS.',
