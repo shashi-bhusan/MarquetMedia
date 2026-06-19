@@ -412,7 +412,7 @@ const btsVideos: BtsVideoEntry[] = [
   },
   {
     id: 3,
-    videoSrc: '/bts/our-work-speak-3.mp4',
+    videoSrc: '/bts/IMG_3287.MOV',
     title: 'Direction & Guidance',
     description: 'Guiding talent through the creative process',
   },
@@ -430,7 +430,7 @@ const btsVideos: BtsVideoEntry[] = [
   },
   {
     id: 6,
-    videoSrc: '/bts/our-work-speak-6.mp4',
+    videoSrc: '/bts/client-bts-2.mp4',
     title: 'Tabletop & editorial',
     description: 'Food, product, and story beats captured in one flowing setup.',
   },
