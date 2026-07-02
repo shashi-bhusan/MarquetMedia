@@ -25,9 +25,19 @@ export default function CustomCursor() {
     gsap.set(cursor, { xPercent: -50, yPercent: -50 });
     gsap.set(follower, { xPercent: -50, yPercent: -50 });
 
+    let isFirstMove = true;
+    
     const handleMouseMove = (e: MouseEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
+
+      // Show cursor immediately on first mouse move
+      if (isFirstMove) {
+        isFirstMove = false;
+        gsap.set(cursor, { x: mouseX, y: mouseY, opacity: 1 });
+        gsap.set(follower, { x: mouseX, y: mouseY, opacity: 1 });
+        return;
+      }
 
       // Animate cursor (fast)
       gsap.to(cursor, {
