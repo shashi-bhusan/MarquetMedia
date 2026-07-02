@@ -65,15 +65,15 @@ const ClientLogo = ({ brandName }: { brandName: string }) => {
   }
 
   return (
-    <div className="flex items-center justify-center h-16 w-24 md:h-20 md:w-32 lg:h-24 lg:w-36">
+    <div className="flex items-center justify-center h-20 w-auto md:h-24 lg:h-28 min-w-[80px] md:min-w-[100px] lg:min-w-[120px]">
       <OptimizedThemeImage
         lightSrc={logoMapping.lightLogo}
         darkSrc={logoMapping.darkLogo}
         isDarkMode={isDarkMode}
         alt={`${brandName} logo`}
         width={144}
-        height={96}
-  className={`h-full w-auto max-w-full object-contain transition-all duration-300 filter hover:brightness-110${isDarkMode ? ' grayscale brightness-200 contrast-200' : ''}`}
+        height={144}
+        className={`h-full w-auto object-contain transition-all duration-300 filter hover:brightness-110${isDarkMode ? ' grayscale brightness-200 contrast-200' : ''}`}
         priority
         preloadBoth={true}
       />
@@ -108,7 +108,7 @@ export default function TestimonialSection() {
     return Math.min(window.innerWidth * 0.9, 400);
   }, []);
   const CARD_WIDTH_DESKTOP = 400;
-  const SCROLL_SPEED = 1.2; // Faster, smoother scrolling
+  const SCROLL_SPEED = 2.5; // Fast, smooth scrolling
   const THROTTLE_DELAY = 16; // 60fps throttling
 
   // Optimized scroll boundary checking with throttling
