@@ -64,16 +64,19 @@ const ClientLogo = ({ brandName }: { brandName: string }) => {
     return null; // Return null if no logo mapping found
   }
 
+  // Check if it's Rollick for special circular logo handling
+  const isRollick = brandName === "Rollick";
+
   return (
-    <div className="flex items-center justify-center h-20 w-auto md:h-24 lg:h-28 min-w-[80px] md:min-w-[100px] lg:min-w-[120px]">
+    <div className={`flex items-center justify-center ${isRollick ? 'h-16 w-16 md:h-20 md:w-20 lg:h-24 lg:w-24' : 'h-16 w-24 md:h-20 md:w-32 lg:h-24 lg:w-36'}`}>
       <OptimizedThemeImage
         lightSrc={logoMapping.lightLogo}
         darkSrc={logoMapping.darkLogo}
         isDarkMode={isDarkMode}
         alt={`${brandName} logo`}
-        width={144}
-        height={144}
-        className={`h-full w-auto object-contain transition-all duration-300 filter hover:brightness-110${isDarkMode ? ' grayscale brightness-200 contrast-200' : ''}`}
+        width={isRollick ? 96 : 144}
+        height={isRollick ? 96 : 96}
+        className={`${isRollick ? 'w-full h-full' : 'h-full w-auto max-w-full'} object-contain transition-all duration-300 filter hover:brightness-110${isDarkMode ? ' grayscale brightness-200 contrast-200' : ''}`}
         priority
         preloadBoth={true}
       />
