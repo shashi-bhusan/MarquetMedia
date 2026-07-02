@@ -154,7 +154,7 @@ export default function TestimonialSection() {
     });
   }, [CARD_WIDTH_MOBILE, CARD_WIDTH_DESKTOP, updateScrollButtons]);
 
-  // Optimized auto-scroll with requestAnimationFrame
+  // Optimized auto-scroll with requestAnimationFrame - seamless infinite loop
   useEffect(() => {
     if (!scrollContainerRef.current || isHovered) return;
 
@@ -168,11 +168,16 @@ export default function TestimonialSection() {
       const currentScroll = container.scrollLeft;
       const cardWidth = window.innerWidth < 640 ? CARD_WIDTH_MOBILE : CARD_WIDTH_DESKTOP;
       const totalOriginalWidth = testimonials.length * cardWidth;
+      const maxScroll = container.scrollWidth - container.clientWidth;
       
-      // Smooth infinite scroll with reset
-      if (currentScroll >= totalOriginalWidth - 1) {
-        container.scrollLeft = 0;
-      } else {
+      // Seamless infinite scroll - reset when we've scrolled through one full set
+      // This creates a seamless loop since content is duplicated
+      if (currentScroll >= totalOriginalWidth) {
+        // Instantly reset to beginning without animation
+        container.style.scrollBehavior = 'auto';
+        container.scrollLeft = 1; // Reset to 1 to avoid triggering immediately again
+        container.style.scrollBehavior = 'smooth';
+      } else if (currentScroll < maxScroll) {
         container.scrollLeft = currentScroll + SCROLL_SPEED;
       }
       
