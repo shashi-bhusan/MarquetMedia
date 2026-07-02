@@ -378,11 +378,6 @@ const clientLogosExtra = [
     lightLogo: '/protfolio_logo_light/maa-gayatri-mgj-light-logo.png?v=mgj8',
     darkLogo: '/protfolio_logo_dark/maa-gayatri-mgj-white-logo.png?v=mgj7',
   },
-  {
-    name: 'Rollick',
-    lightLogo: '/protfolio_logo_light/rollick_Logo_light.png',
-    darkLogo: '/protfolio_logo_dark/rollick_Logo_dark.png',
-  },
 ] as const;
 
 const clientLogos = [...clientLogosFromArrays, ...clientLogosExtra];
