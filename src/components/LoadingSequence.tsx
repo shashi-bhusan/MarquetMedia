@@ -160,7 +160,7 @@ export const LoadingSequence = ({ onComplete, videoReady }: LoadingSequenceProps
 
       {/* Tagline */}
       <div ref={taglineRef} className="mb-12 text-center max-w-md">
-        <p className="text-sm md:text-base text-gray-600 dark:text-gray-300 font-light tracking-wide">
+        <p className="text-sm md:text-base text-foreground/70 font-light tracking-wide">
           Elevate Your Brand. Quietly Powerful. Creatively Bold.
         </p>
       </div>
@@ -179,7 +179,7 @@ export const LoadingSequence = ({ onComplete, videoReady }: LoadingSequenceProps
 
         {/* Current Step */}
         <div className="text-center">
-          <p className="text-xs md:text-sm text-gray-500 dark:text-gray-400 font-medium tracking-wide">
+          <p className="text-xs md:text-sm text-foreground/60 font-medium tracking-wide">
             {steps[currentStep] || 'Loading...'}
           </p>
         </div>
@@ -190,7 +190,7 @@ export const LoadingSequence = ({ onComplete, videoReady }: LoadingSequenceProps
         {[0, 1, 2].map((i) => (
           <div
             key={i}
-            className="w-2 h-2 bg-gray-400 dark:bg-gray-500 rounded-full animate-pulse"
+            className="w-2 h-2 bg-foreground/40 rounded-full animate-pulse"
             style={{
               animationDelay: `${i * 0.2}s`,
               animationDuration: '1.4s'
