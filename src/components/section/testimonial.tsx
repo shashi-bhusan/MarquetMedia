@@ -10,43 +10,43 @@ import { useLegacyTheme } from '@/hooks/useLegacyTheme';
 const clientLogoMapping = {
   "Mocha Cafe & Bar": { lightLogo: '/protfolio_logo_light/Frame 3.png', darkLogo: '/protfolio_logo_dark/Frame 3.png' },
   "Anardana": { lightLogo: '/protfolio_logo_light/Frame 8.png', darkLogo: '/protfolio_logo_dark/Frame 8.png' },
-  "Swarnabhumi": { lightLogo: '/protfolio_logo_light/Frame 11.png', darkLogo: '/protfolio_logo_dark/Frame 11.png' },
+  "Swarna Bhumi": { lightLogo: '/protfolio_logo_light/Frame 11.png', darkLogo: '/protfolio_logo_dark/Frame 11.png' },
   "Engine": { lightLogo: '/protfolio_logo_light/Frame 15.png', darkLogo: '/protfolio_logo_dark/Frame 15.png' },
   "Jerry Land": { lightLogo: '/protfolio_logo_light/1.png', darkLogo: '/protfolio_logo_dark/1.png' },
   "Minu Enhance Developers": { lightLogo: '/protfolio_logo_light/Frame 9.png', darkLogo: '/protfolio_logo_dark/Frame 9.png' },
   "FirstCry.com": { lightLogo: '/protfolio_logo_light/Frame 2.png', darkLogo: '/protfolio_logo_dark/Frame 2.png' },
-  "Rollick": { lightLogo: '/protfolio_logo_light/rollick_Logo_light.png', darkLogo: '/protfolio_logo_dark/rollick_Logo_dark.png' },
+  "Rollick": { lightLogo: '/protfolio_logo_light/rollick_Logo_round_light.png', darkLogo: '/protfolio_logo_dark/rollick_Logo_round_dark.png' },
 };
 
 // Testimonial data - Client reviews from provided content
 const testimonials = [
   {
     brand: "Mocha Cafe & Bar",
-    review: "Working with Marquet Media has been a game-changer for our restaurant and bar. From creative shoot planning to flawless execution, they've handled everything — photography, videos, content, and strategy — with incredible professionalism and passion. They make stunning high-quality creative designs which captures the essence of our brand perfectly. They understood our brand from sketch and brought it to life. It is always a pleasure working with such a dedicated and talented team. Truly a one-stop solution for all our marketing needs."
+    review: "Working with Marquet Media has been a game-changer for our restaurant and bar. From creative shoot planning to flawless execution, they've handled everything including photography, videos, content, and strategy with incredible professionalism and passion. They make stunning high-quality creative designs which captures the essence of our brand perfectly. They understood our brand from sketch and brought it to life. It is always a pleasure working with such a dedicated and talented team. Truly a one-stop solution for all our marketing needs."
   },
   {
     brand: "Anardana",
-    review: "Marquet Media has been an incredible launch partner for Anardana in Ranchi. From day one, their team brought unmatched expertise in food photography, digital and traditional campaign strategies, and brand storytelling. Their work not only captured the essence of our culinary experience but also drove phenomenal brand awareness — resulting in millions of impressions and impressive footfall. It is rare to find a team that invests so deeply in your story — and with Marquet Media, we found just that."
+    review: "Marquet Media has been an incredible launch partner for Anardana in Ranchi. From day one, their team brought unmatched expertise in food photography, digital and traditional campaign strategies, and brand storytelling. Their work not only captured the essence of our culinary experience but also drove phenomenal brand awareness, resulting in millions of impressions and impressive footfall. It is rare to find a team that invests so deeply in your story and with Marquet Media, we found just that."
   },
   {
-    brand: "Swarnabhumi",
-    review: "Our journey with Marquet Media has been nothing short of extraordinary. Over the past five years, they've become more than just a marketing agency - they're family. From grand events to subtle brand moments, they've helped bring Swarnabhumi's vision to life with care, creativity, and class. Their dedication, consistency, and warmth make every collaboration feel effortless. It's rare to find a team that invests so deeply in your story — and with Marquet Media, we found just that."
+    brand: "Swarna Bhumi",
+    review: "Our journey with Marquet Media has been nothing short of extraordinary. Over the past five years, they've become more than just a marketing agency, they're family. From grand events to subtle brand moments, they've helped bring Swarna Bhumi's vision to life with care, creativity, and class. Their dedication, consistency, and warmth make every collaboration feel effortless. It's rare to find a team that invests so deeply in your story and with Marquet Media, we found just that."
   },
   {
     brand: "Engine",
-    review: "Marquet Media played a pivotal role in amplifying our brand through a powerful influencer marketing campaign, helping us reach over 98 million+ people organically. Their creative concepts, storytelling finesse, and sharp influencer curation generated not just buzz but strong brand recall. The campaign became a cultural moment — and we have Marquet Media to thank for that. We trust their team for their expertise, energy, and unwavering commitment to excellence."
+    review: "Marquet Media played a pivotal role in amplifying our brand through a powerful influencer marketing campaign, helping us reach over 98 million+ people organically. Their creative concepts, storytelling finesse, and sharp influencer curation generated not just buzz but strong brand recall. The campaign became a cultural moment and we have Marquet Media to thank for that. We trust their team for their expertise, energy, and unwavering commitment to excellence."
   },
   {
     brand: "Jerry Land",
-    review: "From the very beginning of our journey, Marquet Media has been a true 360° partner for JerryLand. From launch campaigns to rebranding phases, they've consistently delivered standout strategies, storytelling, and execution. Their team thinks ahead, moves fast, and most importantly — they understand the brand and what it stands for. Thanks to them, we've built a strong presence and continue to grow with purpose. They know what they're doing, and it shows."
+    review: "From the very beginning of our journey, Marquet Media has been a true 360° partner for JerryLand. From launch campaigns to rebranding phases, they've consistently delivered standout strategies, storytelling, and execution. Their team thinks ahead, moves fast, and most importantly, they understand the brand and what it stands for. Thanks to them, we've built a strong presence and continue to grow with purpose. They know what they're doing, and it shows."
   },
   {
     brand: "Minu Enhance Developers",
-    review: "Marquet Media has transformed the way we approach digital marketing for Minu Enhance Developers. Their data-driven strategies, creative execution, and consistent optimization helped us generate not just leads, but quality leads — directly impacting our ROI. The team truly understands the nuances of real estate marketing and crafts campaigns that speak directly to our target audience. We've seen a noticeable uplift in both enquiries and conversions. They're proactive, passionate, and deliver results — exactly the kind of partner every brand needs."
+    review: "Marquet Media has transformed the way we approach digital marketing for Minu Enhance Developers. Their data-driven strategies, creative execution, and consistent optimization helped us generate not just leads, but quality leads, directly impacting our ROI. The team truly understands the nuances of real estate marketing and crafts campaigns that speak directly to our target audience. We've seen a noticeable uplift in both enquiries and conversions. They're proactive, passionate, and deliver results, exactly the kind of partner every brand needs."
   },
   {
     brand: "FirstCry.com",
-    review: "Working with Marquet Media has been a breath of fresh air. They are always ahead of the curve — constantly tapping into the latest trends, moments, and formats that connect with our audience. Their UGC-led approach brought authenticity to our campaigns and drove outstanding results — from increased awareness to real, measurable footfall across locations. The team's ability to blend creativity with performance is unmatched. We couldn't have asked for a better digital partner!"
+    review: "Working with Marquet Media has been a breath of fresh air. They are always ahead of the curve, constantly tapping into the latest trends, moments, and formats that connect with our audience. Their UGC-led approach brought authenticity to our campaigns and drove outstanding results from increased awareness to real, measurable footfall across locations. The team's ability to blend creativity with performance is unmatched. We couldn't have asked for a better digital partner!"
   },
   {
     brand: "Rollick",
@@ -108,7 +108,7 @@ export default function TestimonialSection() {
     return Math.min(window.innerWidth * 0.9, 400);
   }, []);
   const CARD_WIDTH_DESKTOP = 400;
-  const SCROLL_SPEED = 0.5; // Slower, smoother scrolling
+  const SCROLL_SPEED = 1.2; // Faster, smoother scrolling
   const THROTTLE_DELAY = 16; // 60fps throttling
 
   // Optimized scroll boundary checking with throttling
