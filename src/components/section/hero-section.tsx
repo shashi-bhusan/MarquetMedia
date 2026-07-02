@@ -110,7 +110,7 @@ export default function HeroSection() {
           <div className="relative z-10 h-full flex flex-col items-center justify-center">
             {/* Animated Text */}
             <div className="text-center mb-8">
-              <div className="text-2xl md:text-4xl font-baskerville font-light text-black dark:text-white tracking-tight mb-4 h-12 md:h-16">
+              <div className="text-2xl md:text-4xl font-baskerville font-light text-foreground tracking-tight mb-4 h-12 md:h-16">
                 {words.slice(0, currentWordIndex).map((word, index) => (
                   <span
                     key={index}
@@ -127,7 +127,7 @@ export default function HeroSection() {
               </div>
               
               {/* Tagline Animation */}
-              <div className="text-xs md:text-base font-montserrat text-gray-500 dark:text-gray-400 tracking-tight h-6 md:h-8">
+              <div className="text-xs md:text-base font-montserrat text-foreground/60 tracking-tight h-6 md:h-8">
                 {currentWordIndex >= words.length && (
                   <div className="animate-fade-in-up" style={{ animationDelay: '100ms' }}>
                     {taglineWords.map((word, index) => (
@@ -158,8 +158,8 @@ export default function HeroSection() {
               
               {/* Progress Text */}
               <div className="flex justify-between items-center mt-3 text-xs font-montserrat">
-                <span className="text-gray-400 dark:text-gray-500">Loading Experience</span>
-                <span className="text-gray-600 dark:text-gray-400 tabular-nums">
+                <span className="text-foreground/50">Loading Experience</span>
+                <span className="text-foreground/70 tabular-nums">
                   {Math.round(Math.min(loadingProgress, 100))}%
                 </span>
               </div>
