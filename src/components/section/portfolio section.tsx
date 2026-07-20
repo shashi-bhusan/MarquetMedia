@@ -461,9 +461,11 @@ const btsVideos: BtsVideoEntry[] = [
   },
 ];
 
-// Behind the Scenes images data
+// Behind the Scenes images data (PHOTO cards in the REC strip)
 const btsImages = [
   { id: 1, imageSrc: '/bts/image.png', title: 'Studio Moments', description: 'Capturing the essence of creativity' },
+  { id: 2, imageSrc: '/bts/bts-photo-2.jpg', title: 'Still frame', description: 'A quiet beat between takes on set' },
+  { id: 3, imageSrc: '/bts/bts-photo-3.jpg', title: 'Set detail', description: 'Texture, light, and the craft up close' },
 ];
 
 // Dual Row Scrolling Logo Grid Component with service box inspiration
