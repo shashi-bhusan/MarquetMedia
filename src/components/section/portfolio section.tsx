@@ -391,7 +391,7 @@ type BtsVideoEntry = {
   posterSrc?: string;
 };
 
-/** BTS carousel — removed 4, added 3 new videos. Total: 12 videos + 1 image = 13 items. */
+/** BTS carousel — cinematic Cloudinary clips + local client shoots (REC strip). */
 const btsVideos: BtsVideoEntry[] = [
   {
     id: 1,
@@ -401,15 +401,15 @@ const btsVideos: BtsVideoEntry[] = [
   },
   {
     id: 2,
-    videoSrc: '/bts/IMG_7721.MOV',
-    title: 'Wrap Up',
-    description: 'Celebrating another successful project',
+    videoSrc: '/bts/client-bts-new-4.mp4',
+    title: 'On set energy',
+    description: 'Quick cuts from a live shoot — hands, lens, and momentum.',
   },
   {
     id: 3,
-    videoSrc: '/bts/C0442.MP4',
-    title: 'Final Cut',
-    description: 'Bringing everything together in post-production',
+    videoSrc: '/bts/IMG_7721.MOV',
+    title: 'Wrap Up',
+    description: 'Celebrating another successful project',
   },
   {
     id: 4,
@@ -419,18 +419,42 @@ const btsVideos: BtsVideoEntry[] = [
   },
   {
     id: 5,
+    videoSrc: '/bts/client-bts-new-5.mp4',
+    title: 'Frame & focus',
+    description: 'Finding the shot — composition, light, and quiet direction.',
+  },
+  {
+    id: 6,
+    videoSrc: '/bts/C0442.MP4',
+    title: 'Final Cut',
+    description: 'Bringing everything together in post-production',
+  },
+  {
+    id: 7,
     videoSrc: '/bts/client-bts-3.mp4',
     title: 'Lens & detail',
     description: 'Macro passes and hero moments that sell texture and craft.',
   },
   {
-    id: 6,
+    id: 8,
+    videoSrc: '/bts/client-bts-new-6.mp4',
+    title: 'Story in motion',
+    description: 'Longer takes that follow the craft from setup to frame.',
+  },
+  {
+    id: 9,
     videoSrc: '/bts/client-bts-new-2.mp4',
     title: 'Location & atmosphere',
     description: 'Venue, light, and mood captured in motion.',
   },
   {
-    id: 7,
+    id: 10,
+    videoSrc: '/bts/client-bts-new-7.mp4',
+    title: 'Capture the moment',
+    description: 'Hero beats and in-between glances that sell the story.',
+  },
+  {
+    id: 11,
     videoSrc: '/bts/client-bts-new-3.mp4',
     title: 'Craft in detail',
     description: 'Close passes and hero moments that sell texture and story.',
@@ -629,11 +653,14 @@ const SimpleBTSCard = ({ video, index }: { video: BtsVideoEntry; index: number }
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isInView, setIsInView] = useState(false);
   const playbackUrl = useMemo(() => resolveVideoPlaybackUrl(video.videoSrc), [video.videoSrc]);
-  /** Do not use `/thumbnails/bts/client-bts-*.jpg` until those files exist — and never reuse `/bts/image.png` (same as PHOTO card). */
+  /** Prefer Cloudinary posters when mapped; skip missing local `/thumbnails/bts/client-bts-*.jpg` fallbacks. */
   const posterAttr = useMemo(() => {
     if (video.posterSrc) return video.posterSrc;
-    if (/\/bts\/client-bts-/i.test(video.videoSrc)) return null;
-    return resolveVideoPosterUrl(video.videoSrc);
+    const resolved = resolveVideoPosterUrl(video.videoSrc);
+    if (/\/bts\/client-bts-/i.test(video.videoSrc) && !resolved.startsWith('http')) {
+      return null;
+    }
+    return resolved;
   }, [video.videoSrc, video.posterSrc]);
   const videoMime = useMemo(() => {
     const base = playbackUrl.split('?')[0].toLowerCase();

@@ -15,7 +15,11 @@
     "IMG_2538": "marquet-media/marquet-media/IMG_2538",
     "IMG_3287": "marquet-media/marquet-media/IMG_3287",
     "IMG_3288": "marquet-media/marquet-media/IMG_3288",
-    "IMG_7721": "marquet-media/marquet-media/IMG_7721"
+    "IMG_7721": "marquet-media/marquet-media/IMG_7721",
+    "client-bts-new-4": "marquet-media/marquet-media/client-bts-new-4",
+    "client-bts-new-5": "marquet-media/marquet-media/client-bts-new-5",
+    "client-bts-new-6": "marquet-media/marquet-media/client-bts-new-6",
+    "client-bts-new-7": "marquet-media/marquet-media/client-bts-new-7"
   },
   "images": {
     "1": "marquet-media/images/marquet-media/images/1",
@@ -77,6 +81,10 @@
     "IMG_2538": "https://res.cloudinary.com/dhiqzdvm3/video/upload/c_fill,h_600,q_auto,w_800/so_2/v1/marquet-media/marquet-media/IMG_2538?_a=BAMAK+WO0",
     "IMG_3287": "https://res.cloudinary.com/dhiqzdvm3/video/upload/c_fill,h_600,q_auto,w_800/so_2/v1/marquet-media/marquet-media/IMG_3287?_a=BAMAK+WO0",
     "IMG_3288": "https://res.cloudinary.com/dhiqzdvm3/video/upload/c_fill,h_600,q_auto,w_800/so_2/v1/marquet-media/marquet-media/IMG_3288?_a=BAMAK+WO0",
-    "IMG_7721": "https://res.cloudinary.com/dhiqzdvm3/video/upload/c_fill,h_600,q_auto,w_800/so_2/v1/marquet-media/marquet-media/IMG_7721?_a=BAMAK+WO0"
+    "IMG_7721": "https://res.cloudinary.com/dhiqzdvm3/video/upload/c_fill,h_600,q_auto,w_800/so_2/v1/marquet-media/marquet-media/IMG_7721?_a=BAMAK+WO0",
+    "client-bts-new-4": "https://res.cloudinary.com/dhiqzdvm3/video/upload/c_fill,h_600,q_auto,w_800/so_2/v1/marquet-media/marquet-media/client-bts-new-4?_a=BAMAK+WO0",
+    "client-bts-new-5": "https://res.cloudinary.com/dhiqzdvm3/video/upload/c_fill,h_600,q_auto,w_800/so_2/v1/marquet-media/marquet-media/client-bts-new-5?_a=BAMAK+WO0",
+    "client-bts-new-6": "https://res.cloudinary.com/dhiqzdvm3/video/upload/c_fill,h_600,q_auto,w_800/so_2/v1/marquet-media/marquet-media/client-bts-new-6?_a=BAMAK+WO0",
+    "client-bts-new-7": "https://res.cloudinary.com/dhiqzdvm3/video/upload/c_fill,h_600,q_auto,w_800/so_2/v1/marquet-media/marquet-media/client-bts-new-7?_a=BAMAK+WO0"
   }
 }
