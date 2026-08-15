@@ -47,7 +47,7 @@ export default function AboutSection() {
         <div className="text-left flex items-center md:text-center mb-16">
             <div className="">
             <h1 ref={headingRef} className="text-3xl text-wrap sm:text-4xl md:text-4xl lg:text-5xl xl:text-6xl font-light text-foreground leading-tighter mb-8  text-left">
-              <span className='w-48'>&nbsp;</span> BORN IN RANCHI, MARQUET MEDIA IS A <span className="italic font-baskerville tracking-tighter">full-stack creative media house</span> DESIGNED FOR BRANDS THAT <em className="italic font-baskerville tracking-tighter">want substance</em> OVER NOISE
+              <span className='w-48'>&nbsp;</span> BORN IN RANCHI, MARQUET MEDIA IS A <span className="italic font-baskerville tracking-tighter">full stack creative media house</span> DESIGNED FOR BRANDS THAT <em className="italic font-baskerville tracking-tighter">want substance</em> OVER NOISE
             </h1>
              <div ref={lineRef} className="w-full h-px bg-border mb-8"></div>
           </div>
@@ -89,7 +89,7 @@ export default function AboutSection() {
               </h3>
          
               <p className="text-muted-foreground font-montserrat font-medium text-sm leading-tight">
-                We’re a team of storytellers, strategists, and creators rooted in Ranchi, serving the evolving brands of Jharkhand and East India. We believe that good marketing isn’t about shouting the loudest—it’s about saying the right thing, in the right way.
+                We’re a team of storytellers, strategists, and creators rooted in Ranchi, serving the evolving brands of Jharkhand and East India. We believe that good marketing isn’t about shouting the loudest. It’s about saying the right thing, in the right way.
               </p>
             </div>
 

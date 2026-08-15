@@ -403,7 +403,7 @@ const btsVideos: BtsVideoEntry[] = [
     id: 2,
     videoSrc: '/bts/client-bts-new-4.mp4',
     title: 'On set energy',
-    description: 'Quick cuts from a live shoot — hands, lens, and momentum.',
+    description: 'Quick cuts from a live shoot: hands, lens, and momentum.',
   },
   {
     id: 3,
@@ -421,7 +421,7 @@ const btsVideos: BtsVideoEntry[] = [
     id: 5,
     videoSrc: '/bts/client-bts-new-5.mp4',
     title: 'Frame & focus',
-    description: 'Finding the shot — composition, light, and quiet direction.',
+    description: 'Finding the shot: composition, light, and quiet direction.',
   },
   {
     id: 6,

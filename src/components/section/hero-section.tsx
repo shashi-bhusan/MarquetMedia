@@ -25,7 +25,7 @@ export default function HeroSection() {
 
   // Words to animate sequentially
   const words = ["Elevate", "Your", "Brand.", "Quietly", "Powerful.", "Creatively", "Bold."];
-  const taglineWords = ["Marquet", "Media", "—", "Creative", "Media", "House"];
+  const taglineWords = ["Marquet", "Media,", "Creative", "Media", "House"];
 
   // Initialize scroll animations
   useScrollAnimations();

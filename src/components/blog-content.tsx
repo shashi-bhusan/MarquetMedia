@@ -146,7 +146,7 @@ export default function BlogContent() {
             </h2>
           </div>
           <p className="font-montserrat text-base md:text-lg text-foreground/70 leading-relaxed mb-8">
-            Many businesses focus on creating more content, but they often miss the bigger picture. Content is not just about filling your social media calendar — it is about connecting with your audience.
+            Many businesses focus on creating more content, but they often miss the bigger picture. Content is not just about filling your social media calendar. It is about connecting with your audience.
           </p>
           <p className="font-montserrat text-base md:text-lg text-foreground/70 leading-relaxed mb-6">
             Every post, campaign, and design should answer important questions:
@@ -255,7 +255,7 @@ export default function BlogContent() {
             ))}
           </div>
           <p className="font-montserrat text-base md:text-lg text-foreground/70 leading-relaxed">
-            Your online presence is not just a marketing tool — it is your brand's <span className="font-semibold text-foreground">first conversation with potential customers</span>.
+            Your online presence is not just a marketing tool. It is your brand's <span className="font-semibold text-foreground">first conversation with potential customers</span>.
           </p>
         </AnimatedSection>
 
@@ -269,7 +269,7 @@ export default function BlogContent() {
               At Marquet Media, we believe every brand has a unique story. Our goal is to transform ideas into powerful brand experiences through creative solutions, strategic marketing, and impactful communication.
             </p>
             <p className="font-baskerville text-xl md:text-2xl text-foreground text-center italic">
-              Because a successful brand is not just seen — it is remembered.
+              Because a successful brand is not just seen. It is remembered.
             </p>
           </div>
         </AnimatedSection>
@@ -286,7 +286,7 @@ export default function BlogContent() {
             <div className="p-6 md:p-8 rounded-2xl bg-foreground text-background">
               <p className="font-baskerville text-xl md:text-2xl text-center leading-relaxed">
                 Your brand is already talking. <br />
-                <span className="italic">The question is — are people listening?</span>
+                <span className="italic">The question is, are people listening?</span>
               </p>
             </div>
           </div>
