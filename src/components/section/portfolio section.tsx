@@ -299,88 +299,57 @@ const portfolioReels = [
   },
 ];
 
-// Portfolio client logos data with theme support - dynamically generated
-const lightLogos = [
-  '1.png',
-  'Frame 2.png',
-  'Frame 3.png',
-  'Frame 5.png',
-  'Frame 6.png',
-  'Frame 7.png',
-  'Frame 8.png',
-  'Frame 9.png',
-  'Frame 10.png',
-  'Frame 11.png',
-  'Frame 12.png',
-  'Frame 13.png',
-  'Frame 14.png',
-  'Frame 15.png',
-  'Frame 16.png',
-  'Frame 17.png',
-  'Frame 18.png',
-  'Frame 19.png',
-  'Frame 20.png',
-  'Frame 21.png',
-  'Frame 22.png',
-  'Frame 23.png',
-  'Frame 24.png',
-  'jiasowa.png',
-  'whatsapp.png',
-  'eylex.png',
+// OUR WORK speaks — colour mark on the light theme, black-and-white mark on the dark theme.
+const clientLogo = (slug: string, name: string) => ({
+  name,
+  lightLogo: `/protfolio_logo_light/clients/${slug}.png`,
+  darkLogo: `/protfolio_logo_dark/clients/${slug}.png`,
+});
+
+/** First row of the marquee. Opens with the brands shown at the front of the section. */
+const topRowLogos = [
+  clientLogo('gentlemens', "Gentlemen's Atelier"),
+  clientLogo('swarnabhumi', 'Swarna Bhumi'),
+  clientLogo('rollick', 'Rollick'),
+  clientLogo('saraswaan', 'Saraswaan'),
+  clientLogo('deepshikha', 'Deepshikha'),
+  clientLogo('anand', 'Anand'),
+  clientLogo('anardana', 'Anardana'),
+  clientLogo('daisy', 'Daisy'),
+  clientLogo('engine', 'Engine'),
+  clientLogo('enhance', 'Enhance'),
+  clientLogo('firstcry', 'FirstCry'),
+  clientLogo('heer', 'Heer'),
+  clientLogo('hnc', 'HNC'),
+  clientLogo('jerry-land', 'Jerry Land'),
+  clientLogo('kuldip', 'Kuldip'),
+  clientLogo('kumu', 'Kumu'),
+  clientLogo('land-rover', 'Land Rover'),
+  clientLogo('mcdonalds', "McDonald's"),
 ];
 
-const darkLogos = [
-  '1.png',
-  'Frame 2.png',
-  'Frame 3.png',
-  'Frame 5.png',
-  'Frame 6.png',
-  'Frame 7.png',
-  'Frame 8.png',
-  'Frame 9.png',
-  'Frame 10.png',
-  'Frame 11.png',
-  'Frame 12.png',
-  'Frame 13.png',
-  'Frame 14.png',
-  'Frame 15.png',
-  'Frame 16.png',
-  'Frame 17.png',
-  'Frame 18.png',
-  'Frame 19.png',
-  'Frame 20.png',
-  'Frame 21.png',
-  'Frame 22.png',
-  'Frame 23.png',
-  'Frame 24.png',
-  'jiasowa.png',
-  'whatsapp.png',
-  'eylex.png',
+/** Second row. Opens with the rest of the brands from the original grid, then the remaining clients. */
+const bottomRowLogos = [
+  clientLogo('jiasowa', 'JIASOWA'),
+  clientLogo('sigma', 'SIGMA'),
+  clientLogo('eylex', 'Eylex'),
+  clientLogo('jalan', 'JALAN'),
+  clientLogo('maa-gayatri', 'Maa Gayatri Jewellers'),
+  clientLogo('mall-of-ranchi', 'Mall of Ranchi'),
+  clientLogo('minu-enhance', 'Minu Enhance'),
+  clientLogo('mocha', 'Mocha'),
+  clientLogo('pranic-healing', 'Pranic Healing'),
+  clientLogo('pranami', 'Pranami'),
+  clientLogo('rct', 'RCT'),
+  clientLogo('revolt', 'Revolt'),
+  clientLogo('roots', 'Roots'),
+  clientLogo('sankalp', 'Sankalp'),
+  clientLogo('tanishq', 'Tanishq'),
+  clientLogo('tirupati', 'Tirupati'),
+  clientLogo('young-indians', 'Young Indians'),
 ];
 
-// Generate client logos array dynamically (light/dark lists differ by one frame slot; keep pairing by index)
-const clientLogosFromArrays = lightLogos.map((lightLogo, index) => ({
-  name: `Client ${index + 1}`,
-  lightLogo: `/protfolio_logo_light/${lightLogo}`,
-  darkLogo: `/protfolio_logo_dark/${darkLogos[index] || darkLogos[index % darkLogos.length]}`
-}));
-
-/** Additional marks for "OUR WORK speaks" — appended so light/dark index skew does not apply */
-const clientLogosExtra = [
-  {
-    name: 'JALAN',
-    lightLogo: '/protfolio_logo_light/jalan-light.png',
-    darkLogo: '/protfolio_logo_dark/jalan.png',
-  },
-  {
-    name: 'Maa Gayatri Jewellers',
-    /** Light (`MGJ_Light.png`) and dark (`MGJ White logo.png`) are separate files under `public/protfolio_logo_{light,dark}/`. */
-    lightLogo: '/protfolio_logo_light/maa-gayatri-mgj-light-logo.png?v=mgj8',
-    darkLogo: '/protfolio_logo_dark/maa-gayatri-mgj-white-logo.png?v=mgj7',
-  },
-] as const;
-
-const clientLogos = [...clientLogosFromArrays, ...clientLogosExtra];
+const clientLogos = [...topRowLogos, ...bottomRowLogos];
 
 /** BTS strip — Cloudinary-backed `/bts/…` paths (mapped) plus optional local client clips; `posterSrc` optional. */
 type BtsVideoEntry = {
@@ -531,54 +500,11 @@ const DualRowLogoGrid = () => {
 
   const { isDarkMode } = useLegacyTheme();
 
-  // Split logos into two dynamic halves so all logos (including frames 21-24) are shown
-  const half = Math.ceil(clientLogos.length / 2);
-  const topLogos = clientLogos.slice(0, half);
-  const bottomLogos = clientLogos.slice(half);
+  const topLogos = topRowLogos;
+  const bottomLogos = bottomRowLogos;
 
-  // Create logo boxes similar to service section with theme support
   const LogoBox = ({ client, index }: { client: typeof clientLogos[0]; index: number }) => {
-    
-  // Apply extra invert filter for specific frames in dark mode (21-24)
-  const darkBasename = (client.darkLogo.split('/').pop() || '').split('?')[0];
-  const normalizedBasename = decodeURIComponent(darkBasename).replace(/\s+/g, ' ').trim();
-
-  const isJalanPartner = client.name === 'JALAN';
-  const isMaaGayatri = client.name === 'Maa Gayatri Jewellers';
-  const isEylex = /eylex\.png$/i.test(normalizedBasename);
-  const isSigma = /whatsapp\.png$/i.test(normalizedBasename);
-  /** JALAN keeps colour; Maa/Eylex/Sigma dark use dedicated white PNGs — skip filters. */
-  const skipDarkMonochrome = isJalanPartner || isMaaGayatri || isEylex || isSigma;
-
-  // Frame 23 should have ONLY grayscale + high brightness in dark mode (to appear white)
-  const isFrame23 = /Frame\s*23\.png$/i.test(normalizedBasename);
-  const shouldInvertDark = isDarkMode && /Frame\s*2[1-4]\.png$/i.test(normalizedBasename) && !isFrame23;
-
-  // Logos with different aspect ratios between light/dark need consistent visual sizing
-  const hasCustomSizing = isMaaGayatri || isEylex || isSigma;
-  
-  // Consistent max-height (6rem) for logos with varying aspect ratios; width auto-adjusts
-  let imageClassName = hasCustomSizing
-    ? 'max-h-[6rem] w-auto max-w-[180px] h-auto min-w-0 object-contain object-center transition-all duration-500 transform group-hover:scale-110 group-hover:opacity-100'
-    : 'h-32 w-auto max-w-[160px] object-contain transition-all duration-500 transform group-hover:scale-110 group-hover:opacity-100';
-  if (isDarkMode) {
-    if (skipDarkMonochrome) {
-      // JALAN — keep colour in the dark marquee row
-    } else if (isFrame23) {
-      // Frame 23: only grayscale with very high brightness to appear white
-      imageClassName += ' filter grayscale brightness-[3]';
-    } else {
-      // Other marks (including Maa Gayatri): same monochrome stack — avoid `invert` on gold+alpha (causes cream halos / neighbour bleed in some engines)
-      imageClassName += ' filter grayscale brightness-200 contrast-200';
-      if (shouldInvertDark) {
-        imageClassName += ' invert';
-      }
-    }
-  }
-
-  /** Intrinsic dimensions for Next/Image layout based on actual file sizes */
-  const logoImgW = hasCustomSizing ? 280 : 280;
-  const logoImgH = hasCustomSizing ? 280 : 280;
+    const imageClassName = 'max-h-[5.25rem] w-auto max-w-[180px] h-auto min-w-0 object-contain object-center transition-all duration-500 transform group-hover:scale-110 group-hover:opacity-100';
 
     return (
       <div 
@@ -586,7 +512,7 @@ const DualRowLogoGrid = () => {
         style={{ width: 'min(60vw, 250px)', height: 'min(40vw, 150px)' }}
       >
         <div
-          className={`h-full flex items-center justify-center relative overflow-hidden max-w-full isolate min-w-0 ${hasCustomSizing ? 'px-3 py-4' : 'p-8'}`}
+          className="h-full flex items-center justify-center relative overflow-hidden max-w-full isolate min-w-0 px-4 py-3"
         >
           {/* Logo */}
           <div className="flex w-full min-w-0 max-w-full items-center justify-center overflow-hidden">
@@ -596,11 +522,11 @@ const DualRowLogoGrid = () => {
                 darkSrc={client.darkLogo}
                 isDarkMode={isDarkMode}
                 alt={client.name}
-                width={logoImgW}
-                height={logoImgH}
+                width={280}
+                height={160}
                 className={imageClassName}
                 preloadBoth={true}
-                unoptimized={hasCustomSizing}
+                unoptimized
               />
           </div>
 

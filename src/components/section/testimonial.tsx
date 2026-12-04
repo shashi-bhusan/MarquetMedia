@@ -8,14 +8,14 @@ import { useLegacyTheme } from '@/hooks/useLegacyTheme';
 
 // Client logo mapping - explicit mapping provided by client
 const clientLogoMapping = {
-  "Mocha Cafe & Bar": { lightLogo: '/protfolio_logo_light/Frame 3.png', darkLogo: '/protfolio_logo_dark/Frame 3.png' },
-  "Anardana": { lightLogo: '/protfolio_logo_light/Frame 8.png', darkLogo: '/protfolio_logo_dark/Frame 8.png' },
-  "Swarna Bhumi": { lightLogo: '/protfolio_logo_light/Frame 11.png', darkLogo: '/protfolio_logo_dark/Frame 11.png' },
-  "Engine": { lightLogo: '/protfolio_logo_light/Frame 15.png', darkLogo: '/protfolio_logo_dark/Frame 15.png' },
-  "Jerry Land": { lightLogo: '/protfolio_logo_light/1.png', darkLogo: '/protfolio_logo_dark/1.png' },
-  "Minu Enhance Developers": { lightLogo: '/protfolio_logo_light/Frame 9.png', darkLogo: '/protfolio_logo_dark/Frame 9.png' },
-  "FirstCry.com": { lightLogo: '/protfolio_logo_light/Frame 2.png', darkLogo: '/protfolio_logo_dark/Frame 2.png' },
-  "Rollick": { lightLogo: '/protfolio_logo_light/rollick_Logo_round_light.png', darkLogo: '/protfolio_logo_dark/rollick_Logo_round_dark.png' },
+  "Mocha Cafe & Bar": { lightLogo: '/protfolio_logo_light/clients/mocha.png', darkLogo: '/protfolio_logo_dark/clients/mocha.png' },
+  "Anardana": { lightLogo: '/protfolio_logo_light/clients/anardana.png', darkLogo: '/protfolio_logo_dark/clients/anardana.png' },
+  "Swarna Bhumi": { lightLogo: '/protfolio_logo_light/clients/swarnabhumi.png', darkLogo: '/protfolio_logo_dark/clients/swarnabhumi.png' },
+  "Engine": { lightLogo: '/protfolio_logo_light/clients/engine.png', darkLogo: '/protfolio_logo_dark/clients/engine.png' },
+  "Jerry Land": { lightLogo: '/protfolio_logo_light/clients/jerry-land.png', darkLogo: '/protfolio_logo_dark/clients/jerry-land.png' },
+  "Minu Enhance Developers": { lightLogo: '/protfolio_logo_light/clients/minu-enhance.png', darkLogo: '/protfolio_logo_dark/clients/minu-enhance.png' },
+  "FirstCry.com": { lightLogo: '/protfolio_logo_light/clients/firstcry.png', darkLogo: '/protfolio_logo_dark/clients/firstcry.png' },
+  "Rollick": { lightLogo: '/protfolio_logo_light/clients/rollick.png', darkLogo: '/protfolio_logo_dark/clients/rollick.png' },
 };
 
 // Testimonial data - Client reviews from provided content
@@ -64,21 +64,19 @@ const ClientLogo = ({ brandName }: { brandName: string }) => {
     return null; // Return null if no logo mapping found
   }
 
-  // Check if it's Rollick for special circular logo handling
-  const isRollick = brandName === "Rollick";
-
   return (
-    <div className={`flex items-center justify-center ${isRollick ? 'h-16 w-16 md:h-20 md:w-20 lg:h-24 lg:w-24' : 'h-16 w-24 md:h-20 md:w-32 lg:h-24 lg:w-36'}`}>
+    <div className="flex h-16 w-28 items-center justify-center md:h-20 md:w-36 lg:h-24 lg:w-40">
       <OptimizedThemeImage
         lightSrc={logoMapping.lightLogo}
         darkSrc={logoMapping.darkLogo}
         isDarkMode={isDarkMode}
         alt={`${brandName} logo`}
-        width={isRollick ? 96 : 144}
-        height={isRollick ? 96 : 96}
-        className={`${isRollick ? 'w-full h-full' : 'h-full w-auto max-w-full'} object-contain transition-all duration-300 filter hover:brightness-110${isDarkMode ? ' grayscale brightness-200 contrast-200' : ''}`}
+        width={160}
+        height={96}
+        className="h-full w-auto max-w-full object-contain transition-all duration-300"
         priority
         preloadBoth={true}
+        unoptimized
       />
     </div>
   );
